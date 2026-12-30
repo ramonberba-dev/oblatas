@@ -584,6 +584,8 @@ details.or .co{padding:0 18px 18px}
 @keyframes ceu-clarao{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body.so-sem{padding-bottom:env(safe-area-inset-bottom)}
+body.so-sem .nav,body.so-sem .so-completo{display:none!important}
 </style>
 </head>
 <body>
@@ -643,7 +645,7 @@ details.or .co{padding:0 18px 18px}
     </div>
   </div>
 
-  <div class="sec" style="padding-bottom:0">
+  <div class="sec so-completo" style="padding-bottom:0">
     <div class="cx">
       <div class="olho">Hoje</div>
       <div class="hoje">
@@ -674,7 +676,7 @@ details.or .co{padding:0 18px 18px}
     </div>
   </div>
 
-  <div class="sec linho">
+  <div class="sec linho so-completo">
     <div class="cx">
       <div class="olho">Caminhe conosco</div>
       <h2>Três modos de <i>estar perto</i></h2>
@@ -738,7 +740,7 @@ details.or .co{padding:0 18px 18px}
   <div class="cab">
     <div class="ft"><img src="img/crucifixo.jpg" alt=""></div>
     <div class="cx">
-      <a class="volta" href="#rezar"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
+      <a class="volta" href="#rezar" id="volta-rogo"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
       <div class="olho">Veni Sancte Spiritus!</div>
       <h1>Por eles <i>eu rogo</i></h1>
       <p class="lead">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p>
@@ -1058,6 +1060,7 @@ details.or .co{padding:0 18px 18px}
    Com api_url vazio, a página lê os arquivos da pasta dados/ (demonstração).
    ============================================================ */
 const CONFIG = {
+  so_seminarista: true,       // 28/12: as irmãs pediram, por enquanto, só o "Reze por um seminarista". false = app completo.
   demo_mostrar_fotos: false,
   api_url: '',                // endereço do Apps Script da plataforma (termina em /exec). Vazio = demonstração.
   google_client_id: '',       // ID do cliente do Google (entrada com a conta Google). Vazio = entrada de demonstração.
@@ -1080,6 +1083,11 @@ const CONFIG = {
    'completo' os dois preenchidos: entrada com a conta Google e tudo por pessoa na planilha. */
 const MODO = !CONFIG.api_url ? 'demo' : !CONFIG.google_client_id ? 'ligado' : 'completo';
 const DEMO = MODO === 'demo';
+if (CONFIG.so_seminarista) {
+  document.body.classList.add('so-sem');
+  const v = document.getElementById('volta-rogo');
+  if (v) { v.href = '#inicio'; v.lastChild.textContent = 'Início'; }
+}
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -1284,6 +1292,7 @@ const jaAbriu = {};
 function mostrar() {
   let t = location.hash.replace('#', '');
   if (TELAS.indexOf(t) < 0) t = 'inicio';
+  if (CONFIG.so_seminarista && t !== 'inicio' && t !== 'rogo') t = 'inicio';
   TELAS.forEach(n => { $('#t-' + n).hidden = n !== t; });
   const barra = NA_BARRA[t] || t;
   $$('.nav a').forEach(a => { if (a.dataset.t === barra) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
