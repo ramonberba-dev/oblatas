@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#770710">
+<title>Área das irmãs · Oblatas do Cenáculo</title>
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Área das irmãs (30/12/2026): orações por seminarista e Ateliê. Funciona no notebook e no celular. */
+:root{--bordo:#770710;--vinho:#430509;--ouro:#B98D45;--ouro-esc:#8a6426;--linho:#E9DFCC;--marfim:#F7F1E6;--cafe:#2C1E1B;--cafe2:rgba(44,30,27,.72);--fio:rgba(119,7,16,.16);
+  --serif:"EB Garamond",Georgia,serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--marfim);color:var(--cafe);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--bordo);line-height:1.1}
+h1{font-size:34px}h2{font-size:28px;margin-bottom:10px}h3{font-size:22px}
+a{color:var(--bordo)}
+button,input,select,textarea{font:inherit;color:inherit}
+.topo{background:var(--vinho);color:var(--marfim);padding:16px 22px;display:flex;align-items:center;gap:14px}
+.topo img{width:42px;height:42px}
+.topo b{font:500 22px var(--serif);display:block}
+.topo small{opacity:.75;font-size:14px}
+.topo .sair{margin-left:auto;background:none;border:1px solid rgba(247,241,230,.5);color:var(--marfim);border-radius:999px;padding:8px 16px;cursor:pointer}
+.cx{max-width:1100px;margin:0 auto;padding:26px 22px 60px}
+.olho{font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-esc);margin-bottom:8px}
+.cartao{background:#fff;border:1px solid var(--fio);border-radius:20px;padding:22px}
+.entrar{max-width:420px;margin:40px auto}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;border:1px solid rgba(44,30,27,.25);border-radius:12px;padding:12px 14px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ouro);border-color:var(--ouro)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--bordo);background:var(--bordo);color:var(--marfim);font-weight:600;cursor:pointer}
+.bt.claro{background:transparent;color:var(--bordo)}
+.bt.perigo{background:transparent;color:#9b1c1c;border-color:#9b1c1c}
+.bt:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:12px;font-size:15px;color:#9b1c1c;min-height:20px}
+.abas{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.abas button{border:1px solid var(--bordo);background:transparent;color:var(--bordo);border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--bordo);color:var(--marfim)}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.numeros .cartao b{display:block;font:500 44px/1 var(--serif);color:var(--bordo)}
+.numeros .cartao span{font-size:15px;color:var(--cafe2)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--fio);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--fio);font-size:16px}
+th{background:var(--linho);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+td.q{font:600 20px var(--serif);color:var(--bordo);width:110px}
+tr.zero td{background:#fff7e8}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid var(--ouro);color:var(--ouro-esc)}
+.tag.on{background:#e7f3e9;border-color:#4b8a5a;color:#2f6b3d}
+.barra-at{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.barra-at p{flex:1;min-width:240px;color:var(--cafe2);font-size:15px}
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--fio);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.item:hover{border-color:var(--ouro)}
+.item .ft{aspect-ratio:4/3;background:var(--linho);display:grid;place-items:center;color:var(--cafe2);font-size:14px}
+.item .ft img{width:100%;height:100%;object-fit:cover}
+.item .cp{padding:14px}
+.item h3{font-size:20px;margin:6px 0 4px}
+.item small{color:var(--cafe2);font-size:14px;white-space:pre-line;display:block}
+.editor{position:fixed;inset:0;background:rgba(20,10,8,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.editor .cartao{width:100%;max-width:720px;max-height:94vh;overflow:auto}
+.duas{display:grid;gap:0 16px}
+@media(min-width:720px){.duas{grid-template-columns:1fr 1fr}}
+.foto-ed{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.foto-ed .ft{width:160px;aspect-ratio:4/3;border-radius:12px;background:var(--linho);overflow:hidden;display:grid;place-items:center;font-size:13px;color:var(--cafe2)}
+.foto-ed .ft img{width:100%;height:100%;object-fit:cover}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600}
+.check input{width:22px;height:22px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.acoes .esp{flex:1}
+.dica{font-size:14px;color:var(--cafe2);margin-top:6px}
+.carregando{color:var(--cafe2);padding:20px 0}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="img/logo_branco.png" alt="">
+  <div><b>Área das irmãs</b><small>Oblatas do Cenáculo</small></div>
+  <button class="sair" id="sair" hidden>Sair</button>
+</header>
+
+<main class="cx">
+  <!-- entrada com PIN -->
+  <section id="tela-pin" class="entrar">
+    <div class="cartao">
+      <div class="olho">Só para as irmãs</div>
+      <h1>Entrar</h1>
+      <form id="f-pin" autocomplete="off">
+        <label for="pin">PIN das irmãs</label>
+        <input type="password" id="pin" inputmode="text" autocomplete="off" required maxlength="40">
+        <div style="margin-top:18px"><button class="bt" id="bt-entrar" type="submit">Entrar</button></div>
+        <div class="msg" id="msg-pin" role="alert"></div>
+      </form>
+      <p class="dica"><a href="./">Voltar ao site</a></p>
+    </div>
+  </section>
+
+  <section id="tela-area" hidden>
+    <div class="abas" role="tablist">
+      <button role="tab" aria-selected="true" data-aba="oracao">Orações</button>
+      <button role="tab" aria-selected="false" data-aba="atelie">Ateliê</button>
+    </div>
+
+    <!-- ORAÇÕES -->
+    <div id="aba-oracao">
+      <div class="olho">Reze por um seminarista</div>
+      <h2>Quem está sendo lembrado na oração</h2>
+      <p class="dica" style="margin-bottom:16px">Cada celular que sorteou conta como uma pessoa rezando. O sorteio entrega sempre um seminarista que ainda não tem ninguém; só repete quando todos já têm alguém. Os nomes de quem reza não aparecem.</p>
+      <div class="numeros">
+        <div class="cartao"><b id="n-pessoas">–</b><span>pessoas rezando</span></div>
+        <div class="cartao"><b id="n-com">–</b><span>seminaristas com alguém</span></div>
+        <div class="cartao"><b id="n-sem">–</b><span>ainda sem ninguém</span></div>
+      </div>
+      <div id="lista-oracao" class="carregando">Carregando…</div>
+    </div>
+
+    <!-- ATELIÊ -->
+    <div id="aba-atelie" hidden>
+      <div class="olho">Ateliê</div>
+      <h2>Produtos do ateliê</h2>
+      <div class="barra-at">
+        <p>Toque num produto para mudar foto, nome, preços ou se aparece no site. No site só entram os marcados como <b>Aparece no site</b>. Enquanto nenhum estiver marcado, o Ateliê fica escondido.</p>
+        <button class="bt" id="bt-novo">+ Novo produto</button>
+      </div>
+      <div id="itens" class="itens"><div class="carregando">Carregando…</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- editor de produto -->
+<div class="editor" id="editor" hidden>
+  <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="ed-titulo">
+    <h2 id="ed-titulo">Produto</h2>
+    <form id="f-ed" autocomplete="off">
+      <label>Foto</label>
+      <div class="foto-ed">
+        <div class="ft" id="ed-ft">Sem foto</div>
+        <div>
+          <input type="file" id="ed-arquivo" accept="image/*">
+          <p class="dica">Escolha uma foto do computador ou do celular. Ela é reduzida antes de enviar.</p>
+          <button type="button" class="bt claro" id="ed-tirar-foto" style="margin-top:8px;min-height:38px">Tirar a foto</button>
+        </div>
+      </div>
+      <div class="duas">
+        <div><label for="ed-nome">Nome</label><input type="text" id="ed-nome" maxlength="90" required></div>
+        <div><label for="ed-frente">Frente</label><select id="ed-frente"></select></div>
+      </div>
+      <label for="ed-desc">Descrição</label>
+      <textarea id="ed-desc" maxlength="600" style="min-height:80px"></textarea>
+      <label for="ed-precos">Tamanhos e preços (um por linha)</label>
+      <textarea id="ed-precos" maxlength="600" placeholder="100 x 10 cm: R$ 600"></textarea>
+      <div class="duas">
+        <div><label for="ed-ordem">Ordem no site</label><input type="number" id="ed-ordem" min="0" max="999"></div>
+        <div><label class="check"><input type="checkbox" id="ed-ativo"> Aparece no site</label></div>
+      </div>
+      <div class="acoes">
+        <button type="submit" class="bt" id="ed-salvar">Salvar</button>
+        <button type="button" class="bt claro" id="ed-cancelar">Cancelar</button>
+        <span class="esp"></span>
+        <button type="button" class="bt perigo" id="ed-excluir">Excluir</button>
+      </div>
+      <div class="msg" id="ed-msg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+'use strict';
+// endereço do servidor (Apps Script da planilha da plataforma)
+const SERVIDOR = 'https://script.google.com/macros/s/AKfycbw1jnAVBD1DYZQx_KnHr2MBONMEu6lH_waYvZedGxtZniNx0NdX4L_AohWORk89bs-5qw/exec';
+// só para teste neste computador: ?servidor=ENDEREÇO (ignorado fora de localhost)
+let SERV = SERVIDOR;
+try { const sv = new URLSearchParams(location.search).get('servidor'); if (['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0 && sv && /^https?:\/\//.test(sv)) SERV = sv; } catch (e) {}
+const $ = id => document.getElementById(id);
+let PIN = sessionStorage.getItem('oblatas.irmas.pin') || '', ITENS = [], FRENTES = [], atual = null, novaFoto = null, confirmaExcluir = false;
+
+async function chamar(acao, dados) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 40000);
+  try {
+    const r = await fetch(SERV, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({acao, pin: PIN}, dados || {})), signal: ctl.signal});
+    if (!r.ok) throw new Error('rede');
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function fotoValida(f) { return /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f || ''); }
+
+/* ---------- entrar ---------- */
+$('f-pin').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  PIN = $('pin').value.trim(); $('msg-pin').textContent = ''; $('bt-entrar').disabled = true;
+  try { const r = await chamar('oracaoIrmas'); if (!r.ok) { $('msg-pin').textContent = r.erro || 'PIN não confere.'; PIN = ''; return; } abrirArea(r); }
+  catch (e) { $('msg-pin').textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  finally { $('bt-entrar').disabled = false; }
+});
+$('sair').addEventListener('click', () => { sessionStorage.removeItem('oblatas.irmas.pin'); location.reload(); });
+function abrirArea(oracao) {
+  sessionStorage.setItem('oblatas.irmas.pin', PIN);
+  $('tela-pin').hidden = true; $('tela-area').hidden = false; $('sair').hidden = false;
+  mostrarOracao(oracao); carregarAtelie();
+}
+document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.abas button').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('aba-oracao').hidden = b.dataset.aba !== 'oracao'; $('aba-atelie').hidden = b.dataset.aba !== 'atelie';
+  if (b.dataset.aba === 'oracao') chamar('oracaoIrmas').then(r => r.ok && mostrarOracao(r)).catch(() => {});
+}));
+
+/* ---------- orações ---------- */
+function mostrarOracao(r) {
+  $('n-pessoas').textContent = r.pessoas; $('n-com').textContent = r.com_alguem + ' de ' + r.seminaristas; $('n-sem').textContent = r.seminaristas - r.com_alguem;
+  const l = r.lista.slice().sort((a, b) => a.qtd - b.qtd || String(a.nome).localeCompare(b.nome, 'pt'));
+  const t = el('table'), th = el('tr'); ['Seminarista', 'Situação', 'Pessoas rezando'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
+  l.forEach(s => { const tr = el('tr', s.qtd ? '' : 'zero'); tr.appendChild(el('td', '', s.nome)); tr.appendChild(el('td', '', s.situacao)); tr.appendChild(el('td', 'q', s.qtd)); t.appendChild(tr); });
+  const c = $('lista-oracao'); c.className = ''; c.replaceChildren(t);
+}
+
+/* ---------- ateliê ---------- */
+async function carregarAtelie() {
+  try { const r = await chamar('atelieIrmas'); if (!r.ok) throw new Error(); ITENS = r.itens; FRENTES = r.frentes; desenharItens(); }
+  catch (e) { $('itens').replaceChildren(el('div', 'msg', 'Não consegui carregar o ateliê. Atualize a página.')); }
+}
+function desenharItens() {
+  const c = $('itens'); c.replaceChildren();
+  if (!ITENS.length) { c.appendChild(el('div', 'carregando', 'Nenhum produto ainda. Toque em + Novo produto.')); return; }
+  ITENS.forEach(it => {
+    const b = el('button', 'item'); b.type = 'button';
+    const ft = el('div', 'ft'); if (fotoValida(it.foto)) { const im = el('img'); im.src = it.foto; im.alt = ''; ft.appendChild(im); } else ft.textContent = 'Sem foto';
+    const cp = el('div', 'cp'); const tg = el('span', 'tag' + (it.ativo === 'sim' ? ' on' : ''), it.ativo === 'sim' ? 'Aparece no site' : 'Escondido');
+    cp.append(tg, el('h3', '', it.nome), el('small', '', it.frente), el('small', '', it.precos));
+    b.append(ft, cp); b.addEventListener('click', () => abrirEditor(it)); c.appendChild(b);
+  });
+}
+$('bt-novo').addEventListener('click', () => abrirEditor(null));
+function abrirEditor(it) {
+  atual = it; novaFoto = null; confirmaExcluir = false;
+  $('ed-titulo').textContent = it ? 'Editar produto' : 'Novo produto';
+  $('ed-frente').replaceChildren(...FRENTES.map(f => { const o = el('option', '', f); o.value = f; return o; }));
+  $('ed-nome').value = it ? it.nome : ''; $('ed-frente').value = it ? it.frente : FRENTES[0];
+  $('ed-desc').value = it ? it.descricao : ''; $('ed-precos').value = it ? it.precos : '';
+  $('ed-ordem').value = it ? it.ordem : ''; $('ed-ativo').checked = !!(it && it.ativo === 'sim');
+  $('ed-arquivo').value = ''; mostrarFoto(it && fotoValida(it.foto) ? it.foto : '');
+  $('ed-excluir').hidden = !it; $('ed-excluir').textContent = 'Excluir'; $('ed-msg').textContent = '';
+  $('editor').hidden = false; $('ed-nome').focus();
+}
+function mostrarFoto(f) {
+  const ft = $('ed-ft'); ft.replaceChildren();
+  if (f) { const im = el('img'); im.src = f; im.alt = ''; ft.appendChild(im); } else ft.textContent = 'Sem foto';
+  $('ed-tirar-foto').hidden = !f;
+}
+$('ed-cancelar').addEventListener('click', () => { $('editor').hidden = true; });
+$('editor').addEventListener('click', ev => { if (ev.target === $('editor')) $('editor').hidden = true; });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('editor').hidden = true; });
+$('ed-tirar-foto').addEventListener('click', () => { novaFoto = ''; mostrarFoto(''); });
+
+// reduz a foto no próprio aparelho: lado maior até 520 px, JPEG, abaixo de ~45 mil caracteres (limite de uma célula da planilha)
+$('ed-arquivo').addEventListener('change', async () => {
+  const a = $('ed-arquivo').files[0]; if (!a) return;
+  $('ed-msg').textContent = 'Preparando a foto…';
+  try {
+    const bmp = await createImageBitmap(a);
+    let lado = 520, q = .8, dado = '';
+    for (let i = 0; i < 12; i++) {
+      const k = Math.min(1, lado / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+      cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+      dado = cv.toDataURL('image/jpeg', q);
+      if (dado.length <= 45000) break;
+      if (q > .5) q -= .1; else lado = Math.round(lado * .85);
+    }
+    if (dado.length > 45000) throw new Error('grande');
+    novaFoto = dado; mostrarFoto(dado); $('ed-msg').textContent = '';
+  } catch (e) { $('ed-msg').textContent = 'Não consegui usar esta foto. Tente outra (JPG ou PNG).'; }
+});
+
+$('f-ed').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const campos = {nome: $('ed-nome').value.trim(), frente: $('ed-frente').value, descricao: $('ed-desc').value.trim(), precos: $('ed-precos').value.trim(),
+    ordem: $('ed-ordem').value, ativo: $('ed-ativo').checked ? 'sim' : 'não'};
+  if (!campos.nome) { $('ed-msg').textContent = 'Falta o nome do produto.'; return; }
+  if (novaFoto !== null) campos.foto = novaFoto;
+  $('ed-salvar').disabled = true; $('ed-msg').textContent = 'Salvando…';
+  try {
+    const r = await chamar('salvarAtelie', {id: atual ? atual.id : '', campos});
+    if (!r.ok) { $('ed-msg').textContent = r.erro || 'Não foi possível salvar. Saia e entre de novo.'; return; }
+    $('editor').hidden = true; await carregarAtelie();
+  } catch (e) { $('ed-msg').textContent = 'Sem conexão com o servidor. Tente de novo.'; }
+  finally { $('ed-salvar').disabled = false; }
+});
+// excluir pede um segundo toque, sem janela de confirmação
+$('ed-excluir').addEventListener('click', async () => {
+  if (!atual) return;
+  if (!confirmaExcluir) { confirmaExcluir = true; $('ed-excluir').textContent = 'Toque de novo para excluir'; return; }
+  $('ed-excluir').disabled = true;
+  try { const r = await chamar('salvarAtelie', {id: atual.id, excluir: true}); if (!r.ok) { $('ed-msg').textContent = r.erro || 'Não foi possível excluir.'; return; } $('editor').hidden = true; await carregarAtelie(); }
+  catch (e) { $('ed-msg').textContent = 'Sem conexão com o servidor.'; }
+  finally { $('ed-excluir').disabled = false; }
+});
+
+// já entrou nesta aba do navegador: entra direto
+if (PIN) chamar('oracaoIrmas').then(r => { if (r.ok) abrirArea(r); else { PIN = ''; sessionStorage.removeItem('oblatas.irmas.pin'); } }).catch(() => {});
+</script>
+</body>
+</html>

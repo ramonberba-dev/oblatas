@@ -586,6 +586,18 @@ details.or .co{padding:0 18px 18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 body.so-sem .so-completo,body.so-sem .nav a[data-t="rezar"],body.so-sem .nav a[data-t="avisos"]{display:none!important}
 body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
+.at-itens{display:grid;gap:16px;margin-top:30px}
+@media(min-width:700px){.at-itens{grid-template-columns:repeat(3,1fr)}}
+.at-item{background:#fff;border:1px solid var(--fio);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.at-item .ft{aspect-ratio:4/3;background:var(--linho)}
+.at-item .ft img{width:100%;height:100%;object-fit:cover}
+.at-item .cp{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.at-item .fr{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-esc)}
+.at-item h3{margin:4px 0 6px}
+.at-item p{font-size:15px;color:var(--cafe2);margin:0 0 8px}
+.at-item .pr{white-space:pre-line;font-size:15px;margin-bottom:12px}
+.at-item a.lk{margin-top:auto;font:600 15px var(--sans)}
+.rodape .irmas{font-size:13px;color:rgba(247,241,230,.55);margin-top:10px;display:inline-block}
 </style>
 </head>
 <body>
@@ -1008,6 +1020,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
         <div class="frente"><div class="lg"><img src="img/maos_providencia.png" alt="Mãos da Providência" loading="lazy"></div>
           <div class="cp"><h3>Mãos da Providência</h3><p>Biscoitos, cocadas, terços e pulseiras, tudo feito à mão.</p><span class="breve">Catálogo em breve</span></div></div>
       </div>
+      <div id="atelie-itens" class="at-itens" hidden></div>
       <div class="bts" style="max-width:420px;margin:28px auto 0"><a class="bt" data-zap="Veni Sancte Spiritus! Gostaria de conhecer os círios e os produtos do ateliê das irmãs." target="_blank" rel="noopener"><svg class="i"><use href="#i-zap"/></svg>Perguntar pelo WhatsApp</a></div>
     </div>
   </div>
@@ -1064,6 +1077,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
       <span>@oblatasdocenaculo</span>
     </div>
     <div class="demo">Versão provisória, em fase de aprovação pelas irmãs.</div>
+    <a class="irmas" href="irmas.html">Área das irmãs</a>
   </div>
 </footer>
 
@@ -1079,10 +1093,13 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 const CONFIG = {
   so_seminarista: true,       // 28/12: as irmãs pediram, por enquanto, só o "Reze por um seminarista". false = app completo.
   demo_mostrar_fotos: false,
+  mostrar_fotos_e_dados: true, // 30/12: o Ramon mandou mostrar foto e dados de todos (as irmãs estão colhendo as autorizações)
   api_url: '',                // endereço do Apps Script da plataforma (termina em /exec). Vazio = demonstração.
   google_client_id: '',       // ID do cliente do Google (entrada com a conta Google). Vazio = entrada de demonstração.
   liturgia_url: 'https://liturgia.up.railway.app/v2/',
-  whatsapp: '5521984060529'
+  whatsapp: '5521984060529',
+  // 30/12: servidor usado mesmo no modo demonstração, só para o sorteio sem repetir e para o Ateliê
+  servidor: 'https://script.google.com/macros/s/AKfycbw1jnAVBD1DYZQx_KnHr2MBONMEu6lH_waYvZedGxtZniNx0NdX4L_AohWORk89bs-5qw/exec'
 };
 // SÓ PARA TESTE NESTE COMPUTADOR: abrir com ?api=ENDEREÇO liga a página a um servidor nesta abertura.
 // Fora de localhost e 127.0.0.1 esse parâmetro é ignorado.
@@ -1091,6 +1108,8 @@ const CONFIG = {
     if (['localhost', '127.0.0.1'].indexOf(location.hostname) < 0) return;
     const u = new URLSearchParams(location.search).get('api');
     if (u && /^https?:\/\//.test(u)) CONFIG.api_url = u;
+    const sv = new URLSearchParams(location.search).get('servidor');
+    if (sv && /^https?:\/\//.test(sv)) CONFIG.servidor = sv;
   } catch (e) {}
 })();
 /* TRÊS MODOS, decididos só pelo CONFIG:
@@ -1233,10 +1252,23 @@ const Api = {
       if (!r || !r.id) throw new Error('sortear');
       return r;
     }
+    // 30/12: o servidor entrega um seminarista que ainda não tem ninguém rezando (só repete quando todos têm alguém).
+    // Este aparelho tem um código aleatório (sem nome, e-mail ou telefone); sortear de novo troca, não soma.
+    if (CONFIG.servidor) {
+      try {
+        let ap = localStorage.getItem('oblatas.aparelho');
+        if (!ap) { const b = new Uint8Array(12); crypto.getRandomValues(b); ap = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('oblatas.aparelho', ap); }
+        const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+        const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({acao: 'sortearAparelho', aparelho: ap, excluir: excluir || []}), signal: ctl.signal}).then(x => x.json()).finally(() => clearTimeout(tm));
+        const lista = DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this._lista('seminaristas');
+        const s = r && r.ok && lista.find(x => x.id === r.id);
+        if (s) return s;
+      } catch (e) { /* sem servidor: sorteia neste aparelho, como antes */ }
+    }
     let todos = (DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this._lista('seminaristas'))
       .filter(s => String(s.ativo || 'sim').toLowerCase() !== 'não' && (s.situacao || SITUACOES[0]) === SITUACOES[0] && (excluir || []).indexOf(s.id) < 0);
     // SO NA DEMONSTRACAO: sorteia entre os que ja tem foto, para o cartao sempre sair com foto.
-    if (DEMO && CONFIG.demo_mostrar_fotos) { const cf = todos.filter(s => s.foto); if (cf.length) todos = cf; }
+    if (DEMO && (CONFIG.demo_mostrar_fotos || CONFIG.mostrar_fotos_e_dados)) { const cf = todos.filter(s => s.foto); if (cf.length) todos = cf; }
     if (!todos.length) throw new Error('sortear');
     const v = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(v);
     return todos[v[0] % todos.length];
@@ -1300,16 +1332,44 @@ const temExemplo = lista => DEMO || (lista || []).some(x => sim(x.exemplo));
 /* ============================================================
    NAVEGAÇÃO
    ============================================================ */
+// 30/12: Ateliê vindo da planilha. Só aparece (no Ajudar e na tela Ateliê) quando a irmã marca algum produto para o site.
+async function carregarAtelie() {
+  if (!CONFIG.servidor) return;
+  try {
+    const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({acao: 'atelie'})}).then(x => x.json());
+    const itens = (r && r.ok && r.itens) || []; if (!itens.length) return;
+    const zap = {'Lumen Cordium': '5521985737582'}, box = document.getElementById('atelie-itens'); box.replaceChildren();
+    itens.forEach(it => {
+      const c = document.createElement('div'); c.className = 'at-item';
+      if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(it.foto || '')) { const f = document.createElement('div'); f.className = 'ft'; const im = document.createElement('img'); im.src = it.foto; im.alt = it.nome; im.loading = 'lazy'; f.appendChild(im); c.appendChild(f); }
+      const cp = document.createElement('div'); cp.className = 'cp';
+      const add = (tag, cls, txt) => { if (!txt) return; const e = document.createElement(tag); e.className = cls; e.textContent = txt; cp.appendChild(e); };
+      add('div', 'fr', it.frente); add('h3', '', it.nome); add('p', '', it.descricao); add('div', 'pr', it.precos);
+      const a = document.createElement('a'); a.className = 'lk'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Encomendar pelo WhatsApp';
+      a.href = 'https://wa.me/' + (zap[it.frente] || CONFIG.whatsapp) + '?text=' + encodeURIComponent('Veni Sancte Spiritus! Gostaria de encomendar: ' + it.nome);
+      cp.appendChild(a); c.appendChild(cp); box.appendChild(c);
+    });
+    box.hidden = false; ATELIE_ON = true;
+    const f = document.querySelector('#t-ajudar .formas');
+    if (f && !document.getElementById('forma-atelie')) {
+      const d = document.createElement('div'); d.className = 'forma'; d.id = 'forma-atelie';
+      d.innerHTML = '<div class="ic"><svg class="i"><use href="#i-chama"/></svg></div><div><h3>Ateliê das irmãs</h3><p>Círios, velas e peças feitas à mão. Cada peça ajuda a sustentar a casa.</p><a class="lk" href="#atelie">Ver os produtos</a></div>';
+      f.insertBefore(d, f.firstChild.nextSibling);
+    }
+  } catch (e) {}
+}
+carregarAtelie();
 const TELAS = ['inicio', 'rezar', 'rogo', 'evangelho', 'oracoes', 'tercos', 'avisos', 'ajudar', 'atelie'];
 const TITULOS = {inicio: 'Irmãs Oblatas do Cenáculo', rezar: 'Rezar', rogo: 'Por eles eu rogo', evangelho: 'Evangelho do dia', oracoes: 'Orações', tercos: 'Santo Terço',
   avisos: 'Avisos das irmãs', ajudar: 'Como ajudar', atelie: 'Ateliê', irmas: 'Área das irmãs'};
 // na barra de baixo são cinco áreas; as outras telas acendem a área a que pertencem
 const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar', atelie: 'ajudar'};
 const jaAbriu = {};
+let ATELIE_ON = false;
 function mostrar() {
   let t = location.hash.replace('#', '');
   if (TELAS.indexOf(t) < 0) t = 'inicio';
-  if (CONFIG.so_seminarista && ['inicio', 'rogo', 'ajudar'].indexOf(t) < 0) t = 'inicio';
+  if (CONFIG.so_seminarista && ['inicio', 'rogo', 'ajudar'].concat(ATELIE_ON ? ['atelie'] : []).indexOf(t) < 0) t = 'inicio';
   TELAS.forEach(n => { $('#t-' + n).hidden = n !== t; });
   const barra = NA_BARRA[t] || t;
   $$('.nav a').forEach(a => { if (a.dataset.t === barra) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1375,9 +1435,9 @@ function lerPerfil() { return lerJ(K.perfil, null); }
 function lerRogo() { return lerJ(K.rogo, null); }
 function lerRezei() { const v = lerJ(K.rezei, []); return Array.isArray(v) ? v : []; }
 function gravarRezei(v) { gravarJ(K.rezei, v); }
-function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || (DEMO && CONFIG.demo_mostrar_fotos)); }
+function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados || (DEMO && CONFIG.demo_mostrar_fotos)); }
 // etapa e notícias são dados pessoais: só com a autorização do seminarista (na demonstração aparecem com aviso)
-function podePessoal(s) { return sim(s.autorizado) || DEMO; }
+function podePessoal(s) { return sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados || DEMO; }
 
 // mudanças feitas na Área das irmãs durante a demonstração (ficam só neste aparelho)
 function demoIrmas() { const d = (DEMO && lerJ(K.demo, null)) || {}; return {sem: d.sem || {}, atualizacoes: d.atualizacoes || []}; }
@@ -1543,7 +1603,7 @@ async function desenharRogo(s) {
   // ----- cartão: a foto só entra com "autorizado: sim" (na demonstração aparece com aviso)
   $('#cartao').innerHTML =
     '<div class="ano">Meu seminarista</div>' +
-    (comFoto ? '<div class="foto"><img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '"></div>' + (sim(s.autorizado) ? '' : '<div class="avisofoto">Demonstração: no ar, a foto só entra com a autorização dele</div>') : '<div class="silhueta">' + SILHUETA + '</div>') +
+    (comFoto ? '<div class="foto"><img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '"></div>' + (sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados ? '' : '<div class="avisofoto">Demonstração: no ar, a foto só entra com a autorização dele</div>') : '<div class="silhueta">' + SILHUETA + '</div>') +
     '<div class="nome">' + esc(s.nome) + '</div>' +
     '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
     (s.situacao_confirmada ? '<div class="sitc">confirmado pelas irmãs em ' + esc(mesAno(s.situacao_confirmada)) + '</div>' : '') +
