@@ -603,7 +603,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .arco-q.passa img{position:absolute;inset:7px 7px 0;width:calc(100% - 14px);height:calc(100% - 7px);opacity:0;transition:opacity 1.2s ease}
 .arco-q.passa img.on{opacity:1}
 </style>
-<script>/* versao-auto */(function(){var V='202612302039';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='202612302046';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -643,6 +643,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
   <a href="#inicio" data-t="inicio"><svg class="i"><use href="#i-casa"/></svg>Início</a>
   <a href="#rezar" data-t="rezar"><svg class="i"><use href="#i-cruz"/></svg>Rezar</a>
   <a href="#avisos" data-t="avisos"><svg class="i"><use href="#i-sino"/></svg>Avisos</a>
+  <a href="#atelie" data-t="atelie" id="nav-atelie" style="display:none"><svg class="i"><use href="#i-chama"/></svg>Ateliê</a>
   <a href="#ajudar" data-t="ajudar"><svg class="i"><use href="#i-maos"/></svg>Ajudar</a>
 </nav>
 
@@ -1367,7 +1368,7 @@ async function carregarAtelie() {
       a.href = 'https://wa.me/' + (zap[it.frente] || CONFIG.whatsapp) + '?text=' + encodeURIComponent('Veni Sancte Spiritus! Gostaria de encomendar: ' + it.nome);
       cp.appendChild(a); c.appendChild(cp); box.appendChild(c);
     });
-    box.hidden = false; ATELIE_ON = true;
+    box.hidden = false; ATELIE_ON = true; const na = document.getElementById('nav-atelie'); if (na) na.style.display = '';
     const f = document.querySelector('#t-ajudar .formas');
     if (f && !document.getElementById('forma-atelie')) {
       const d = document.createElement('div'); d.className = 'forma'; d.id = 'forma-atelie';
