@@ -114,7 +114,8 @@ tr.zero td{background:#fff7e8}
       <div class="numeros">
         <div class="cartao"><b id="n-pessoas">–</b><span>pessoas rezando</span></div>
         <div class="cartao"><b id="n-com">–</b><span>seminaristas com alguém</span></div>
-        <div class="cartao"><b id="n-sem">–</b><span>ainda sem ninguém</span></div>
+        <div class="cartao"><b id="n-sem">–</b><span>faltam (sem ninguém rezando)</span></div>
+        <div class="cartao"><b id="n-pix">–</b><span>pessoas copiaram o Pix para doar (intenção; o valor só aparece no banco)</span></div>
       </div>
       <div id="lista-oracao" class="carregando">Carregando…</div>
     </div>
@@ -212,10 +213,10 @@ document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click
 
 /* ---------- orações ---------- */
 function mostrarOracao(r) {
-  $('n-pessoas').textContent = r.pessoas; $('n-com').textContent = r.com_alguem + ' de ' + r.seminaristas; $('n-sem').textContent = r.seminaristas - r.com_alguem;
+  $('n-pessoas').textContent = r.pessoas; $('n-com').textContent = r.com_alguem + ' de ' + r.seminaristas; $('n-sem').textContent = r.seminaristas - r.com_alguem; $('n-pix').textContent = r.pix_pessoas || 0;
   const l = r.lista.slice().sort((a, b) => a.qtd - b.qtd || String(a.nome).localeCompare(b.nome, 'pt'));
-  const t = el('table'), th = el('tr'); ['Seminarista', 'Situação', 'Pessoas rezando'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
-  l.forEach(s => { const tr = el('tr', s.qtd ? '' : 'zero'); tr.appendChild(el('td', '', s.nome)); tr.appendChild(el('td', '', s.situacao)); tr.appendChild(el('td', 'q', s.qtd)); t.appendChild(tr); });
+  const t = el('table'), th = el('tr'); ['Seminarista', 'Quem está rezando', 'Pessoas'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
+  l.forEach(s => { const tr = el('tr', s.qtd ? '' : 'zero'); tr.appendChild(el('td', '', s.nome)); tr.appendChild(el('td', 'quem', (s.quem || []).length ? s.quem.map(p => p.nome + (p.desde ? ' (' + String(p.desde).slice(0, 10) + ')' : '')).join(', ') : 'ninguém ainda')); tr.appendChild(el('td', 'q', s.qtd)); t.appendChild(tr); });
   const c = $('lista-oracao'); c.className = ''; c.replaceChildren(t);
 }
 

@@ -416,6 +416,7 @@ textarea.campo{min-height:84px;line-height:1.4}
 .tempo li b{font-weight:600}
 .tempo li p{margin:2px 0 0;font-size:15px;color:var(--cafe2)}
 .novo{display:inline-block;background:var(--vermelho);color:#fff;border-radius:999px;padding:2px 9px;font:700 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-left:8px;vertical-align:2px}
+.teste-faixa{border:1.5px dashed var(--ouro);background:#fff8e8}
 .lkb{background:none;border:0;text-decoration:underline;color:var(--cafe2);font-size:15px;padding:8px 0;min-height:36px}
 .datas{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
 .datas button{min-height:46px;min-width:46px;border-radius:50%;border:1px solid var(--bordo);background:transparent;color:var(--bordo);display:grid;place-items:center}
@@ -597,7 +598,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .at-item p{font-size:15px;color:var(--cafe2);margin:0 0 8px}
 .at-item .pr{white-space:pre-line;font-size:15px;margin-bottom:12px}
 .at-item a.lk{margin-top:auto;font:600 15px var(--sans)}
-.rodape .irmas{font-size:13px;color:rgba(247,241,230,.55);margin-top:10px;display:inline-block}
+.rodape .irmas{display:inline-block;margin-top:14px;font:600 15px var(--sans);color:#f7f1e6;border:1px solid rgba(247,241,230,.6);border-radius:999px;padding:10px 20px;text-decoration:none}
 .arco-q.passa{position:relative}
 .arco-q.passa img{position:absolute;inset:7px 7px 0;width:calc(100% - 14px);height:calc(100% - 7px);opacity:0;transition:opacity 1.2s ease}
 .arco-q.passa img.on{opacity:1}
@@ -789,13 +790,13 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
           <div id="g-botao" style="display:flex;justify-content:center;margin-top:20px;min-height:44px"></div>
         </div>
         <form id="f-entrada" autocomplete="off" hidden>
-          <label for="en-nome">Seu primeiro nome</label>
-          <input class="campo" id="en-nome" type="text" maxlength="30" autocomplete="off" aria-describedby="en-erro">
+          <label for="en-nome">Seu nome e sobrenome</label>
+          <input class="campo" id="en-nome" type="text" maxlength="60" autocomplete="off" aria-describedby="en-erro">
           <div class="erro" id="en-erro" role="alert"></div>
           <button class="bt" type="submit">Entrar</button>
-          <p class="nota">O seu nome, o seu seminarista e os dias rezados ficam só neste aparelho.</p>
+          <p class="nota">O seu nome e o seminarista que você receber ficam guardados com as Irmãs Oblatas, para elas saberem quem reza por quem.</p>
         </form>
-        <p class="peq" id="en-priv" style="margin-top:14px">Privacidade: nada disso sai deste aparelho. Ninguém mais vê esses dados.</p>
+        <p class="peq" id="en-priv" style="margin-top:14px">Privacidade: só as irmãs veem o seu nome. Os dias rezados ficam só neste aparelho.</p>
       </div>
       <!-- antes do sorteio -->
       <div id="rogo-antes" class="sorteio" hidden>
@@ -847,6 +848,18 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
           </div>
         </div>
       </div>
+      <div id="teste-faixa" class="bloco estreita teste-faixa" hidden>
+        <p style="margin:0 0 10px"><b>Modo de teste ligado.</b> Os sorteios deste aparelho não contam e não ficam para ninguém.</p>
+        <div class="bts lado"><button class="bt" id="bt-teste-de-novo">Sortear de novo</button><button class="bt cl" id="bt-teste-sair">Desligar o teste</button></div>
+      </div>
+      <p class="peq" style="text-align:center;margin-top:18px"><button class="lkb" id="bt-teste-abrir">Teste das irmãs</button></p>
+      <form id="teste-form" class="bloco estreita" hidden autocomplete="off">
+        <label for="teste-pin">PIN das irmãs</label>
+        <input class="campo" id="teste-pin" type="password" inputmode="numeric" maxlength="20" autocomplete="off">
+        <div class="erro" id="teste-erro" role="alert"></div>
+        <p class="peq" style="margin:8px 0 0">Devolve o seminarista deste aparelho e liga o modo de teste: os sorteios feitos aqui não contam.</p>
+        <div class="bts lado"><button class="bt" type="submit">Ligar o teste</button><button class="bt cl" type="button" id="bt-teste-cancelar">Cancelar</button></div>
+      </form>
       <div id="sair-conf" class="bloco estreita" hidden>
         <p style="margin:0 0 12px">Sair apaga deste aparelho o seu nome, o seu seminarista e os dias rezados.</p>
         <div class="bts lado"><button class="bt" id="bt-sair-sim">Sair mesmo assim</button><button class="bt cl" id="bt-sair-nao">Continuar aqui</button></div>
@@ -1080,7 +1093,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
       <span>@oblatasdocenaculo</span>
     </div>
     <div class="demo">Versão provisória, em fase de aprovação pelas irmãs.</div>
-    <a class="irmas" href="irmas.html">Área das irmãs</a>
+    <a class="irmas" href="irmas.html">🔒 Área das irmãs (PIN)</a>
   </div>
 </footer>
 
@@ -1262,7 +1275,8 @@ const Api = {
         let ap = localStorage.getItem('oblatas.aparelho');
         if (!ap) { const b = new Uint8Array(12); crypto.getRandomValues(b); ap = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('oblatas.aparelho', ap); }
         const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
-        const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({acao: 'sortearAparelho', aparelho: ap, excluir: excluir || []}), signal: ctl.signal}).then(x => x.json()).finally(() => clearTimeout(tm));
+        const pinT = pinTeste(), corpo = pinT ? {acao: 'sortearTeste', pin: pinT, aparelho: ap, excluir: excluir || []} : {acao: 'sortearAparelho', aparelho: ap, nome: (lerPerfil() || {}).nome || '', excluir: excluir || []};
+        const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(corpo), signal: ctl.signal}).then(x => x.json()).finally(() => clearTimeout(tm));
         const lista = DEMO ? (await this._arquivo('seminaristas')).map(comDemo) : await this._lista('seminaristas');
         const s = r && r.ok && lista.find(x => x.id === r.id);
         if (s) return s;
@@ -1533,15 +1547,15 @@ function desenharEntrada() {
     $('#entrada-google').hidden = true; $('#f-entrada').hidden = false;
     if (MODO === 'ligado') {
       $('#f-entrada button[type=submit]').textContent = 'Entrar';
-      $('#f-entrada .nota').textContent = 'No aplicativo publicado, a entrada será com a conta Google. Por enquanto, o seu nome, o seu seminarista e os dias rezados ficam só neste aparelho.';
-      $('#en-priv').textContent = 'Privacidade: por enquanto nada disso sai deste aparelho. Ninguém mais vê esses dados.';
+      $('#f-entrada .nota').textContent = 'O seu nome e o seminarista que você receber ficam guardados com as Irmãs Oblatas, para elas saberem quem reza por quem.';
+      $('#en-priv').textContent = 'Privacidade: só as irmãs veem o seu nome. Os dias rezados ficam só neste aparelho.';
     }
   }
 }
 $('#f-entrada').addEventListener('submit', e => {
   e.preventDefault();
   const nome = $('#en-nome').value.trim().replace(/\s+/g, ' ');
-  if (nome.length < 2) { $('#en-erro').textContent = 'Escreva o seu primeiro nome.'; return; }
+  if (nome.length < 2) { $('#en-erro').textContent = 'Escreva o seu nome.'; return; }
   $('#en-erro').textContent = ''; $('#en-nome').value = '';
   gravarJ(K.perfil, {nome: nome, modo: 'demo'});
   abrirRogo(); desenharSelo();
@@ -1551,6 +1565,7 @@ $('#bt-sair-nao').addEventListener('click', () => { $('#sair-conf').hidden = tru
 $('#bt-sair-sim').addEventListener('click', () => {
   // no ar, o que é da pessoa continua guardado no servidor e volta quando ela entrar de novo
   [K.perfil, K.rogo, K.rezei, K.vistos, K.queroir].forEach(apagarJ);
+  liberarAparelho();
   $('#sair-conf').hidden = true; abrirRogo(); desenharSelo(); window.scrollTo(0, 0);
 });
 
@@ -1710,6 +1725,47 @@ async function receber(outro) {
   }
 }
 $('#bt-sortear').addEventListener('click', () => receber(false));
+/* 30/12: MODO DE TESTE (pedido do Ramon). Com o PIN das irmãs, o aparelho devolve o seu seminarista
+   e passa a sortear sem gravar nem contar. Desligar volta ao normal (o próximo sorteio conta). */
+const K_TESTE = 'oblatas.teste';
+function pinTeste() { try { return localStorage.getItem(K_TESTE) || ''; } catch (e) { return ''; } }
+async function chamarServidor(corpo) {
+  if (!CONFIG.servidor) throw new Error('sem servidor');
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+  try { return await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(corpo), signal: ctl.signal}).then(x => x.json()); }
+  finally { clearTimeout(tm); }
+}
+function liberarAparelho() {
+  let ap = ''; try { ap = localStorage.getItem('oblatas.aparelho') || ''; } catch (e) {}
+  if (ap) chamarServidor({acao: 'liberarAparelho', aparelho: ap}).catch(() => {});
+}
+function desenharTeste() {
+  const on = !!pinTeste();
+  $('#teste-faixa').hidden = !on; $('#bt-teste-abrir').parentNode.hidden = on;
+}
+function limparSorteioLocal() { [K.rogo, K.rezei, K.vistos, K.queroir].forEach(apagarJ); desenharSelo(); }
+$('#bt-teste-abrir').addEventListener('click', () => { $('#teste-form').hidden = false; $('#teste-erro').textContent = ''; $('#teste-pin').value = ''; $('#teste-pin').focus(); });
+$('#bt-teste-cancelar').addEventListener('click', () => { $('#teste-form').hidden = true; });
+$('#teste-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('#teste-pin').value.replace(/\s/g, '');
+  if (!pin) { $('#teste-erro').textContent = 'Digite o PIN.'; return; }
+  $('#teste-erro').textContent = 'Conferindo...';
+  try {
+    const r = await chamarServidor({acao: 'testePin', pin});
+    if (!r || !r.ok) { $('#teste-erro').textContent = (r && r.erro) || 'PIN não confere.'; return; }
+    localStorage.setItem(K_TESTE, pin); liberarAparelho(); limparSorteioLocal();
+    $('#teste-form').hidden = true; desenharTeste(); abrirRogo(); window.scrollTo(0, 0);
+    avisar('Modo de teste ligado. Os sorteios deste aparelho não contam.');
+  } catch (x) { $('#teste-erro').textContent = 'Sem conexão agora. Tente de novo.'; }
+});
+$('#bt-teste-de-novo').addEventListener('click', () => { limparSorteioLocal(); abrirRogo(); window.scrollTo(0, 0); });
+$('#bt-teste-sair').addEventListener('click', () => {
+  try { localStorage.removeItem(K_TESTE); } catch (e) {}
+  limparSorteioLocal(); desenharTeste(); abrirRogo(); window.scrollTo(0, 0);
+  avisar('Modo de teste desligado. O próximo sorteio conta normalmente.');
+});
+desenharTeste();
 $('#bt-refazer').addEventListener('click', () => {
   [K.rogo, K.rezei, K.vistos, K.queroir].forEach(apagarJ);
   desenharSelo();
@@ -1907,7 +1963,11 @@ async function abrirAjudar() {
     const pix = await Api.pix();
     $('#qr').innerHTML = desenharQR(pix.qr);
     $('#pix-chave').textContent = pix.chave; $('#pix-nome').textContent = pix.favorecido; $('#pix-cod').textContent = pix.copia_e_cola;
-    $('#bt-pix').onclick = async () => { avisar((await copiar(pix.copia_e_cola)) ? 'Código Pix copiado' : 'Selecione o código abaixo e copie'); };
+    $('#bt-pix').onclick = async () => {
+      avisar((await copiar(pix.copia_e_cola)) ? 'Código Pix copiado' : 'Selecione o código abaixo e copie');
+      let ap = ''; try { ap = localStorage.getItem('oblatas.aparelho') || ''; if (!ap) { const b = new Uint8Array(12); crypto.getRandomValues(b); ap = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('oblatas.aparelho', ap); } } catch (e) {}
+      if (ap && !pinTeste()) chamarServidor({acao: 'intencao', tipo: 'pix', aparelho: ap}).catch(() => {});
+    };
     const [nec, metas] = await Promise.all([Api.necessidades(), Api.metas()]);
     $('#selo-nec').hidden = !temExemplo(nec); $('#selo-obras').hidden = !temExemplo(metas.filter(m => m.tipo === 'obra'));
 
