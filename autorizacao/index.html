@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorização do seminarista · Oblatas do Cenáculo</title>
+<style>
+:root{--b:#6c000c;--b2:#8a1a26;--f:#faf6f1;--t:#2b2224;--m:#6f6466;--l:#e4d8d8;--o:#b98d45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:17px/1.55 Georgia,'Times New Roman',serif}
+main{max-width:620px;margin:0 auto;padding:0 18px 60px}
+header{text-align:center;padding:12px 0 0}
+header img{width:120px;height:120px;object-fit:contain;mix-blend-mode:multiply}
+h1{font-size:25px;line-height:1.2;color:var(--b);margin:4px 0 10px;text-align:center}
+p{margin:0 0 12px}.m{color:var(--m);font-size:15px}
+label{display:block;font:600 15px system-ui,sans-serif;margin:16px 0 6px}
+input{width:100%;font:18px system-ui,sans-serif;padding:14px 12px;border:1px solid #bfb1b1;border-radius:10px;background:#fff;color:var(--t)}
+input:focus{outline:2px solid var(--b2);outline-offset:1px}
+.bt{display:block;width:100%;border:0;border-radius:12px;background:var(--b);color:#fff;font:600 18px system-ui,sans-serif;padding:16px;margin-top:22px;cursor:pointer}
+.bt:disabled{opacity:.45;cursor:default}
+.bt2{background:#fff;color:var(--b);border:1px solid var(--b);margin-top:10px}
+.er{color:#a40012;font:15px system-ui,sans-serif;margin-top:10px;min-height:20px}
+.av{background:#fff4d6;border:1px solid #e3c877;border-radius:10px;padding:10px 12px;font:14px system-ui,sans-serif;margin:10px 0;display:none}
+.doc{background:#fff;border:1px solid var(--l);border-top:4px solid var(--b);border-radius:12px;padding:22px 20px;margin-top:8px}
+.doc h2{font-size:18px;text-align:center;color:var(--b);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+.doc ul{margin:6px 0 14px;padding-left:22px}.doc li{margin:3px 0}
+.doc .ass{margin-top:18px;padding-top:12px;border-top:1px solid var(--l);font-size:15px;color:var(--m)}
+.pr{font:700 21px system-ui,sans-serif;color:var(--b);letter-spacing:1px;background:#fff;border:1px dashed var(--b);border-radius:10px;padding:12px;margin:14px 0;text-align:center}
+.sp{display:inline-block;width:18px;height:18px;border:3px solid #fff8;border-top-color:#fff;border-radius:50%;animation:g .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes g{to{transform:rotate(360deg)}}
+.passo{display:none}.passo.on{display:block}
+@media print{.bt,.av,.naoimp,header img{display:none!important}body{background:#fff}.doc{border:0}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo.png" alt="Oblatas do Cenáculo" width="120" height="120"></header>
+<div id="av" class="av">Modo de teste: o envio ainda não está ligado. Nada do que for preenchido aqui é gravado.</div>
+
+<section class="passo on" id="p1">
+<h1>Autorização do seminarista</h1>
+<p class="m" style="text-align:center">Digite seu nome e CPF para ver o documento de autorização.</p>
+<form id="f1" novalidate>
+<label for="nome">Nome completo</label><input id="nome" type="text" autocomplete="name">
+<label for="cpf">CPF</label><input id="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+<input id="site" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div class="er" id="er1" role="alert"></div>
+<button class="bt" type="submit">Ver o documento</button>
+<p class="m" style="margin-top:14px">Seus documentos não serão divulgados. O CPF serve só para comprovar a sua autorização: fica guardado em sigilo pelas irmãs e nunca aparece no site nem no aplicativo.</p>
+</form>
+</section>
+
+<section class="passo" id="p2">
+<div class="doc" id="doc">
+<h2>Termo de autorização</h2>
+<p>Eu, <b id="d-nome"></b>, CPF <b id="d-cpf"></b>, seminarista, autorizo o Instituto Irmãs Oblatas do Cenáculo (CNPJ 37.839.218/0001-44) a divulgar, no site e no aplicativo de oração "Por eles eu rogo":</p>
+<ul>
+<li>o meu nome e a minha fotografia;</li>
+<li>os detalhes da minha caminhada vocacional: paróquia de origem, bairro e cidade, arquidiocese, etapa da formação, notícias da caminhada e a data da ordenação, quando houver.</li>
+</ul>
+<p>A finalidade é unicamente pedir orações pela minha vocação. A autorização é gratuita e os dados não serão usados para nenhum outro fim.</p>
+<p><b>Documentos não serão divulgados.</b> O meu CPF e quaisquer outros documentos pessoais ficam guardados em sigilo pelas irmãs, servem só para comprovar esta autorização e nunca aparecem no site, no aplicativo ou em qualquer outro lugar.</p>
+<p>Sou maior de 18 anos. Posso retirar esta autorização a qualquer momento, sem justificar, pelo WhatsApp das irmãs (21) 98406-0529, e meus dados serão retirados em até 5 dias úteis (Lei nº 13.709/2018, LGPD).</p>
+<p class="ass" id="d-data"></p>
+</div>
+<div class="naoimp">
+<div class="er" id="er2" role="alert"></div>
+<button class="bt" id="ok">Li e dou o meu OK</button>
+<button class="bt bt2" id="volta">Corrigir nome ou CPF</button>
+</div>
+</section>
+
+<section class="passo" id="p3">
+<h1>Autorização recebida. Deus lhe pague!</h1>
+<p style="text-align:center">Guarde o número abaixo. Ele comprova a sua autorização.</p>
+<div class="pr" id="prot"></div>
+<p class="m" id="res" style="text-align:center"></p>
+<button class="bt naoimp" onclick="window.print()">Salvar ou imprimir o comprovante</button>
+<p class="m" style="margin-top:18px;text-align:center">Para corrigir ou retirar a autorização, fale com as irmãs pelo WhatsApp (21) 98406-0529.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let cfg={api_url:'',versao_termo:'v2'};
+fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{cfg=c;if(!c.api_url)$('av').style.display='block'}).catch(()=>{$('av').style.display='block'});
+function ir(n){document.querySelectorAll('.passo').forEach(p=>p.classList.toggle('on',p.id===n));scrollTo(0,0)}
+function cpfOk(c){c=c.replace(/\D/g,'');if(c.length!==11||/^(\d)\1+$/.test(c))return false;
+ for(const t of[9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false}return true}
+function fmt(c){c=c.replace(/\D/g,'').slice(0,11);return c.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')}
+$('cpf').addEventListener('input',e=>{e.target.value=fmt(e.target.value)});
+const hoje=()=>new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+$('f1').addEventListener('submit',e=>{e.preventDefault();const er=$('er1');er.textContent='';
+ const n=$('nome').value.trim().replace(/\s+/g,' ');
+ if(n.split(' ').length<2){er.textContent='Escreva o nome completo.';$('nome').focus();return}
+ if(!cpfOk($('cpf').value)){er.textContent='Confira o CPF: o número não está certo.';$('cpf').focus();return}
+ $('d-nome').textContent=n;$('d-cpf').textContent=fmt($('cpf').value);$('d-data').textContent='Rio de Janeiro, '+hoje()+'.';ir('p2')});
+$('volta').onclick=()=>ir('p1');
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('ok').onclick=async()=>{const er=$('er2');er.textContent='';const b=$('ok');b.disabled=true;b.innerHTML='<span class="sp"></span>Enviando...';
+ const termo=$('doc').innerText.trim();
+ const d={acao:'aceite',versao_termo:cfg.versao_termo_aceite||'v2-2026-12-30',hash_termo:await hash(termo),nome:$('d-nome').textContent,cpf:$('cpf').value.replace(/\D/g,''),site:$('site').value,navegador:navigator.userAgent};
+ try{let r;
+  if(!cfg.api_url){await new Promise(x=>setTimeout(x,700));r={ok:true,protocolo:'TESTE-0000',quando:new Date().toLocaleString('pt-BR')}}
+  else{const q=await fetch(cfg.api_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});r=await q.json()}
+  if(!r.ok)throw new Error(r.erro||'falha');
+  $('prot').textContent=r.protocolo;$('res').textContent=d.nome+' · '+r.quando;
+  const c=$('doc').cloneNode(true);c.style.marginTop='18px';$('p3').insertBefore(c,$('p3').querySelector('.naoimp'));ir('p3')
+ }catch(x){er.textContent='Não foi possível enviar agora ('+x.message+'). Confira a internet e tente de novo; se continuar, avise as irmãs.';b.disabled=false;b.textContent='Li e dou o meu OK'}};
+</script>
+</body>
+</html>
