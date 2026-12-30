@@ -1612,7 +1612,7 @@ async function desenharRogo(s) {
     '<div class="nome">' + esc(s.nome) + '</div>' +
     '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
     (s.situacao_confirmada ? '<div class="sitc">confirmado pelas irmãs em ' + esc(mesAno(s.situacao_confirmada)) + '</div>' : '') +
-    '<div class="det">' + (s.paroquia ? '<small>Paróquia ou comunidade</small>' + esc(s.paroquia) : '') + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>' +
+    '<div class="det">' + (s.paroquia ? '<small>Paróquia ou comunidade</small>' + esc(s.paroquia) : '') + (s.cidade ? '<small>Bairro / cidade</small>' + esc(s.cidade) : '') + (s.etapa ? '<small>Etapa da formação</small>' + esc(s.etapa) : '') + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>' +
     '<div class="desde">Rezando por ele desde ' + esc(desdeDe(g)) + '</div>';
   $('#oracao').innerHTML = oracaoDe(s);
 
