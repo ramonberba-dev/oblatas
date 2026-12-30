@@ -603,7 +603,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .arco-q.passa img{position:absolute;inset:7px 7px 0;width:calc(100% - 14px);height:calc(100% - 7px);opacity:0;transition:opacity 1.2s ease}
 .arco-q.passa img.on{opacity:1}
 </style>
-<script>/* versao-auto */(function(){var V='202612302046';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='202612302048';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -1368,7 +1368,7 @@ async function carregarAtelie() {
       a.href = 'https://wa.me/' + (zap[it.frente] || CONFIG.whatsapp) + '?text=' + encodeURIComponent('Veni Sancte Spiritus! Gostaria de encomendar: ' + it.nome);
       cp.appendChild(a); c.appendChild(cp); box.appendChild(c);
     });
-    box.hidden = false; ATELIE_ON = true; const na = document.getElementById('nav-atelie'); if (na) na.style.display = '';
+    box.hidden = false; ATELIE_ON = true; const na = document.getElementById('nav-atelie'); if (na) na.style.display = ''; if (location.hash === '#atelie') mostrar();
     const f = document.querySelector('#t-ajudar .formas');
     if (f && !document.getElementById('forma-atelie')) {
       const d = document.createElement('div'); d.className = 'forma'; d.id = 'forma-atelie';
@@ -1382,7 +1382,7 @@ const TELAS = ['inicio', 'rezar', 'rogo', 'evangelho', 'oracoes', 'tercos', 'avi
 const TITULOS = {inicio: 'Irmãs Oblatas do Cenáculo', rezar: 'Rezar', rogo: 'Por eles eu rogo', evangelho: 'Evangelho do dia', oracoes: 'Orações', tercos: 'Santo Terço',
   avisos: 'Avisos das irmãs', ajudar: 'Como ajudar', atelie: 'Ateliê', irmas: 'Área das irmãs'};
 // na barra de baixo são cinco áreas; as outras telas acendem a área a que pertencem
-const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar', atelie: 'ajudar'};
+const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar'};
 const jaAbriu = {};
 let ATELIE_ON = false;
 function mostrar() {
@@ -1404,6 +1404,7 @@ function mostrar() {
   desenharSelo();
 }
 window.addEventListener('hashchange', mostrar);
+$$('.nav a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === location.hash) mostrar(); }));
 $$('[data-zap]').forEach(a => { a.href = zap(a.dataset.zap); });
 
 /* ============================================================
