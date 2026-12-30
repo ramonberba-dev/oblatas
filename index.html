@@ -2337,7 +2337,7 @@ async function desenharChamado() {
   const fs = l.filter(podeFoto).map(s => s.foto.replace('img/sem/', 'img/sem/rosto/')), m = Math.ceil(fs.length / 2);
   const fila = a => { while (a.length < 8) a = a.concat(a); return '<div class="fila">' + a.concat(a).map(f => '<img src="' + esc(f) + '" alt="" width="80" height="96">').join('') + '</div>'; };
   cx.innerHTML = (fs.length >= 6 ? '<div class="mural" role="img" aria-label="Rostos dos seminaristas que esperam a sua oração">' + fila(fs.slice(0, m)) + fila(fs.slice(m)) + '</div>' : '') +
-    (virada() ? '<h2>Escolha seu <i>seminarista</i> para rezar por ele</h2>' + htmlVirada() : '<h2>Reze por um <i>seminarista</i></h2>') + '<p>' + (l.length ? 'São ' + num(l.length) + ' a caminho do altar. ' : '') + 'Receba um deles e acompanhe a caminhada até a ordenação.</p>' +
+    (virada() ? '<h2>Receba um <i>seminarista</i> para rezar por ele</h2>' + htmlVirada() : '<h2>Reze por um <i>seminarista</i></h2>') + '<p>' + (l.length ? 'São ' + num(l.length) + ' a caminho do altar. ' : '') + 'Receba um deles e acompanhe a caminhada até a ordenação.</p>' +
     '<a class="bt ouro" href="#rogo">Receber meu seminarista</a>';
 }
 async function abrirInicio() {
