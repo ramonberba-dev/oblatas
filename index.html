@@ -598,6 +598,9 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .at-item .pr{white-space:pre-line;font-size:15px;margin-bottom:12px}
 .at-item a.lk{margin-top:auto;font:600 15px var(--sans)}
 .rodape .irmas{font-size:13px;color:rgba(247,241,230,.55);margin-top:10px;display:inline-block}
+.arco-q.passa{position:relative}
+.arco-q.passa img{position:absolute;inset:7px 7px 0;width:calc(100% - 14px);height:calc(100% - 7px);opacity:0;transition:opacity 1.2s ease}
+.arco-q.passa img.on{opacity:1}
 </style>
 </head>
 <body>
@@ -865,7 +868,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
       <div>
         <div class="olho">Para os seminaristas</div>
         <h3>Você é seminarista?</h3>
-        <p style="margin-top:10px">Hoje cada seminarista aparece somente com o primeiro nome e a arquidiocese. A foto, a etapa e as notícias só entram com a sua autorização.</p>
+        <p style="margin-top:10px">Cada seminarista aparece com o nome, a foto, a paróquia e a etapa da formação. Se quiser mudar ou tirar alguma informação, fale com as irmãs.</p>
         <div class="bts"><a class="bt cl" href="https://wa.me/5521984060529" target="_blank" rel="noopener">Falar com as irmãs</a></div>
       </div>
     </div>
@@ -1392,7 +1395,8 @@ $$('[data-zap]').forEach(a => { a.href = zap(a.dataset.zap); });
    UM LUGAR SÓ para os nomes. Proposta nossa, A CONFIRMAR COM AS IRMÃS.
    (Na planilha: aba ETAPAS e coluna "situacao" da aba SEMINARISTAS.)
    ============================================================ */
-const ETAPAS = ['Propedêutico', 'Discipulado (Filosofia)', 'Configuração (Teologia)', 'Síntese pastoral', 'Diácono', 'Sacerdote'];
+// 30/12: etapas com os nomes da tabela das irmãs (Discipulado 1, Configuração 3, Missão...)
+const ETAPAS = ['Propedêutico', 'Discipulado', 'Configuração', 'Missão', 'Síntese', 'Diácono', 'Sacerdote'];
 const SITUACOES = ['Segue na caminhada', 'Ordenado diácono', 'Ordenado sacerdote', 'Encerrou a caminhada no seminário'];
 const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
@@ -1452,7 +1456,8 @@ async function meuSeminarista() {
 }
 function etapaDe(s) {
   if (s.situacao === 'Ordenado sacerdote') return ETAPAS.length - 1;
-  const i = ETAPAS.indexOf(s.etapa);
+  const t = String(s.etapa || '').trim().toLowerCase();
+  const i = t ? ETAPAS.findIndex(e => t.startsWith(e.toLowerCase())) : -1;
   return s.situacao === 'Ordenado diácono' ? Math.max(ETAPAS.length - 2, i) : i;
 }
 async function noticiasDe(s) {
@@ -1642,7 +1647,7 @@ async function desenharRogo(s) {
   $('#caminhada').innerHTML = '<div class="olho" style="margin-bottom:6px">A caminhada dele</div><h3>Até a ordenação</h3>' +
     '<p style="margin:0">Você está acompanhando <b>' + esc(s.nome) + '</b> até a ordenação.</p>' +
     '<ol class="etapas">' + ETAPAS.map((e, i) => '<li class="' + (mostraEt && et >= 0 ? (i < et ? 'f' : i === et ? 'a' : '') : '') + '">' + esc(e) +
-      (mostraEt && i === et ? '<small>' + (i === ETAPAS.length - 1 ? 'Deus seja louvado' : 'Ele está aqui') + '</small>' : i === ETAPAS.length - 1 ? '<small>A meta: a ordenação sacerdotal</small>' : '') + '</li>').join('') + '</ol>' +
+      (mostraEt && i === et ? '<small>' + (i === ETAPAS.length - 1 ? 'Deus seja louvado' : 'Ele está aqui' + (s.etapa && s.etapa !== e ? ' · ' + esc(s.etapa) : '')) + '</small>' : i === ETAPAS.length - 1 ? '<small>A meta: a ordenação sacerdotal</small>' : '') + '</li>').join('') + '</ol>' +
     (et < 0 || !mostraEt ? '<p class="peq" style="margin:14px 0 0">As irmãs ainda não informaram em que etapa ele está.</p>' : '') +
     (DEMO && !sim(s.autorizado) ? AVISO_DEMO : '');
 
@@ -2389,17 +2394,26 @@ setInterval(() => {
     if (r.textContent !== u) r.textContent = u;
   }));
 }, 1000);
-// a foto de "Quem somos" muda a cada visita, para não repetir sempre a mesma irmã
+// 30/12: as fotos de "Quem somos" ficam passando, uma depois da outra (pedido da irmã)
 const FOTOS_CASA = [
   ['img/irma_arco.jpg', 'Irmã Oblata do Cenáculo em oração, com coroa de flores', '50% 20%'],
-  ['img/casa_paisagem.jpg', 'Cruz no terreno da casa, com os montes ao fundo', '34% 50%']
+  ['img/irmas_1.jpg', 'Irmã Oblata do Cenáculo sorrindo, com coroa de flores', '50% 25%'],
+  ['img/irmas_2.jpg', 'Irmã Oblata do Cenáculo cantando', '50% 25%'],
+  ['img/irmas_3.jpg', 'Irmã Oblata do Cenáculo em oração, de mãos postas', '50% 25%'],
+  ['img/irmas_4.jpg', 'Irmã Oblata do Cenáculo sorrindo', '50% 25%']
 ];
-function trocarFotoCasa() {
-  let n = 0; try { n = (parseInt(localStorage.getItem('oblatas_foto_casa'), 10) + 1) || 0; localStorage.setItem('oblatas_foto_casa', String(n % FOTOS_CASA.length)); } catch (e) {}
-  const f = FOTOS_CASA[n % FOTOS_CASA.length], i = $('#foto-casa');
-  i.src = f[0]; i.alt = f[1]; i.style.objectPosition = f[2];
-}
-trocarFotoCasa();
+(function passarFotosCasa() {
+  const i0 = $('#foto-casa'); if (!i0) return;
+  const box = i0.parentNode; box.classList.add('passa');
+  const imgs = FOTOS_CASA.map((f, k) => {
+    const im = k ? document.createElement('img') : i0;
+    im.src = f[0]; im.alt = f[1]; im.style.objectPosition = f[2]; im.loading = 'lazy';
+    if (k) box.appendChild(im); im.classList.toggle('on', !k); return im;
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let n = 0;
+  setInterval(() => { if (document.hidden) return; imgs[n].classList.remove('on'); n = (n + 1) % imgs.length; imgs[n].classList.add('on'); }, 4500);
+})();
 async function desenharChamado() {
   const cx = $('#chama'), g = lerRogo();
   cx.classList.toggle('com-virada', !!virada());
