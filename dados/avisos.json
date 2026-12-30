@@ -1,0 +1,18 @@
+[
+ {
+  "id": "A01",
+  "tipo": "Adoração",
+  "titulo": "Adoração eucarística e sacerdotal ao vivo",
+  "texto": "Toda quinta-feira, das 21h às 22h, as irmãs transmitem a adoração eucarística e sacerdotal. Reze conosco pelos sacerdotes e seminaristas.",
+  "repete": "toda semana",
+  "dia_da_semana": "quinta-feira",
+  "data": "",
+  "hora_inicio": "21:00",
+  "hora_fim": "22:00",
+  "onde": "Instagram @oblatasdocenaculo",
+  "link": "https://www.instagram.com/oblatasdocenaculo/",
+  "destaque": "sim",
+  "exemplo": "não",
+  "ativo": "sim"
+ }
+]
