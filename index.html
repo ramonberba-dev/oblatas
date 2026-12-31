@@ -632,7 +632,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .lembrar .bt{width:100%;min-height:58px;font-size:18px}
 .lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123110515';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123112060';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -1134,7 +1134,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 const CONFIG = {
   so_seminarista: true,       // 28/12: as irmãs pediram, por enquanto, só o "Reze por um seminarista". false = app completo.
   demo_mostrar_fotos: false,
-  mostrar_fotos_e_dados: true, // 30/12: o Ramon mandou mostrar foto e dados de todos (as irmãs estão colhendo as autorizações)
+  mostrar_fotos_e_dados: false, // 31/12: foto e dados SÓ de quem confirmou o termo; os outros entram no sorteio só com o nome
   api_url: '',                // endereço do Apps Script da plataforma (termina em /exec). Vazio = demonstração.
   google_client_id: '',       // ID do cliente do Google (entrada com a conta Google). Vazio = entrada de demonstração.
   liturgia_url: 'https://liturgia.up.railway.app/v2/',
@@ -1486,22 +1486,41 @@ function lerRezei() { const v = lerJ(K.rezei, []); return Array.isArray(v) ? v :
 function gravarRezei(v) { gravarJ(K.rezei, v); }
 function podeFoto(s) { return !!s.foto && (sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados || (DEMO && CONFIG.demo_mostrar_fotos)); }
 // etapa e notícias são dados pessoais: só com a autorização do seminarista (na demonstração aparecem com aviso)
-function podePessoal(s) { return sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados || DEMO; }
+function podePessoal(s) { return sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados; }
 
 // mudanças feitas na Área das irmãs durante a demonstração (ficam só neste aparelho)
 function demoIrmas() { const d = (DEMO && lerJ(K.demo, null)) || {}; return {sem: d.sem || {}, atualizacoes: d.atualizacoes || []}; }
 // 31/12: nome completo entra sozinho quando o seminarista confirma o termo. O servidor só devolve nomes que batem com a lista dos 40.
-async function nomesDoTermo() {
-  if (nomesDoTermo.foi) return; nomesDoTermo.foi = true;
-  try {
-    const l = await Api._arquivo('seminaristas'), por = n => { let novo = false; l.forEach(s => { if (!s.nome_completo && typeof n[s.id] === 'string') { s.nome_completo = n[s.id]; novo = true; } }); return novo; };
-    por(lerJ('oblatas.nomes', {}) || {});
-    const cfg = await fetch('autorizacao/config.json', {cache: 'no-store'}).then(r => r.json());
-    const r = await fetch(cfg.api_url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: '{"acao":"nomesConfirmados"}'}).then(x => x.json());
-    if (!r || !r.ok || !r.nomes) return;
-    gravarJ('oblatas.nomes', r.nomes);
-    if (por(r.nomes)) { const s = lerRogo() && await meuSeminarista(), n = $('#cartao .nome'); if (s && n) n.textContent = nomeCheio(s); }
-  } catch (e) { /* sem servidor: ficam os nomes que já estão no arquivo */ }
+// 31/12 (tarde): junto com o nome vem a chave que abre a foto e os dados dele (dados/sem/ID.bin, cifrado). Sem o OK, só o nome.
+async function abrirDados(s, chave) {
+  const b = new Uint8Array(await fetch('dados/sem/' + s.id + '.bin').then(r => { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); }));
+  const k = await crypto.subtle.importKey('raw', new Uint8Array(chave.match(/../g).map(x => parseInt(x, 16))), 'AES-GCM', false, ['decrypt']);
+  const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, k, b.slice(12))));
+  const url = t => URL.createObjectURL(new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))], {type: 'image/jpeg'}));
+  const foto = url(d.foto64), rosto = url(d.rosto64); delete d.foto64; delete d.rosto64;
+  Object.assign(s, d, {foto, rosto, autorizado: 'sim'});
+}
+async function aplicarTermos(r) {
+  const l = await Api._arquivo('seminaristas'), n = (r && r.nomes) || {}, c = (r && r.chaves) || {}, novos = [];
+  await Promise.all(l.map(async s => {
+    if (typeof n[s.id] !== 'string') return;
+    let mudou = !s.nome_completo; if (mudou) s.nome_completo = n[s.id];
+    if (!sim(s.autorizado) && /^[0-9a-f]{64}$/.test(c[s.id] || '')) { try { await abrirDados(s, c[s.id]); mudou = true; } catch (e) {} }
+    if (mudou) novos.push(s.id);
+  }));
+  return novos;
+}
+function nomesDoTermo() {
+  return nomesDoTermo.p || (nomesDoTermo.p = (async () => {
+    try {
+      let novos = await aplicarTermos(lerJ('oblatas.termos', null));
+      const cfg = await fetch('autorizacao/config.json', {cache: 'no-store'}).then(r => r.json());
+      const r = await fetch(cfg.api_url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: '{"acao":"nomesConfirmados"}'}).then(x => x.json());
+      if (r && r.ok && r.nomes) { gravarJ('oblatas.termos', {nomes: r.nomes, chaves: r.chaves || {}}); novos = novos.concat(await aplicarTermos(r)); }
+      const g = lerRogo();
+      if (g && novos.includes(g.id) && !$('#ceu')) { if (!$('#rogo-depois').hidden) await desenharRogo(await meuSeminarista()); desenharChamado(); desenharSelo(); }
+    } catch (e) { /* sem servidor: ficam os que já estão abertos no arquivo */ }
+  })());
 }
 function comDemo(s) { const d = demoIrmas().sem[s.id]; return d ? Object.assign({}, s, d, {_demo: true}) : s; }
 
@@ -1511,6 +1530,7 @@ async function meuSeminarista() {
   const g = lerRogo(); if (!g) return null;
   let s = g;
   try { const a = (await Api.seminaristas()).find(x => x.id === g.id); if (a) s = Object.assign({}, g, comDemo(a)); } catch (e) {}
+  if (!sim(s.autorizado)) s = Object.assign({}, s, {foto: '', paroquia: '', arquidiocese: '', cidade: '', etapa: ''});   // sem o termo: só o nome
   return s;
 }
 function etapaDe(s) {
@@ -1670,9 +1690,9 @@ async function desenharRogo(s) {
     '<div class="ano">Meu seminarista</div>' +
     (comFoto ? '<div class="foto"><img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '"></div>' + (sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados ? '' : '<div class="avisofoto">Demonstração: no ar, a foto só entra com a autorização dele</div>') : '<div class="silhueta">' + SILHUETA + '</div>') +
     '<div class="nome">' + esc(nomeCheio(s)) + '</div>' +
-    '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
+    (!podePessoal(s) ? '' : '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
     (s.situacao_confirmada ? '<div class="sitc">confirmado pelas irmãs em ' + esc(mesAno(s.situacao_confirmada)) + '</div>' : '') +
-    '<div class="det">' + (s.paroquia ? '<small>Paróquia ou comunidade</small>' + esc(s.paroquia) : '') + (s.cidade ? '<small>Bairro / cidade</small>' + esc(s.cidade) : '') + (s.etapa ? '<small>Etapa da formação</small>' + esc(s.etapa) : '') + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>' +
+    '<div class="det">' + (s.paroquia ? '<small>Paróquia ou comunidade</small>' + esc(s.paroquia) : '') + (s.cidade ? '<small>Bairro / cidade</small>' + esc(s.cidade) : '') + (s.etapa ? '<small>Etapa da formação</small>' + esc(s.etapa) : '') + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>') +
     '<div class="desde">Rezando por ele desde ' + esc(desdeDe(g)) + '</div>';
   $('#oracao').innerHTML = oracaoDe(s);
 
@@ -1703,7 +1723,7 @@ async function desenharRogo(s) {
 
   // ----- o caminho das etapas, até a ordenação
   const et = etapaDe(s), mostraEt = podePessoal(s);
-  $('#caminhada').hidden = enc;
+  $('#caminhada').hidden = enc || !mostraEt; $('#noticias').hidden = !mostraEt;
   $('#caminhada').innerHTML = '<div class="olho" style="margin-bottom:6px">A caminhada dele</div><h3>Até a ordenação</h3>' +
     '<p style="margin:0">Você está acompanhando <b>' + esc(nomeCheio(s)) + '</b> até a ordenação.</p>' +
     '<ol class="etapas">' + ETAPAS.map((e, i) => '<li class="' + (mostraEt && et >= 0 ? (i < et ? 'f' : i === et ? 'a' : '') : '') + '">' + esc(e) +
@@ -1754,6 +1774,7 @@ async function receber(outro) {
     const s = await Api.sortear(anteriores.map(a => a.id));       // o sorteado vem ANTES da animação
     gravarJ(K.rogo, {id: s.id, nome: s.nome, paroquia: s.paroquia, arquidiocese: s.arquidiocese, autorizado: s.autorizado || 'não', foto: s.foto || '',
       quando: new Date().toISOString(), anteriores: anteriores});
+    await Promise.race([nomesDoTermo(), espera(5000)]);           // dá tempo de abrir a foto de quem acabou de confirmar
     const completo = await meuSeminarista();
     if (SEM_MOVIMENTO) {
       // sem giro: só um aparecer curto do cartão
@@ -1873,7 +1894,7 @@ async function sorteioDoCeu(s, noMeio) {
     '<div class="ceu-dons" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map(k => '<i style="--y:' + ((k - 3) * (k - 3) * 2.4).toFixed(1) + 'px"></i>').join('') + '</div>' +
     '<div class="ceu-arco"><div class="ceu-janela"><div class="ceu-fita">' + fila.map(quadro).join('') + '</div><div class="ceu-veu"></div><div class="ceu-clarao"></div></div><div class="ceu-moldura"></div></div>' +
     '<div class="ceu-nome" aria-live="polite" style="--passo:' + Math.min(45, Math.round(700 / nomeCheio(s).length)) + 'ms">' + (k => nomeCheio(s).split(' ').map(p => '<i>' + p.split('').map(c => '<span style="--k:' + (k++) + '">' + esc(c) + '</span>').join('') + '</i>').join(' '))(0) + '</div>' +
-    '<div class="ceu-det">' + esc(s.paroquia) + '<br>' + esc(s.arquidiocese) + '</div>';
+    '<div class="ceu-det">' + (podePessoal(s) ? esc(s.paroquia) + '<br>' + esc(s.arquidiocese) : '') + '</div>';
   document.body.appendChild(ceu);
   const rolagem = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
   const fita = $('.ceu-fita', ceu), veu = $('.ceu-veu', ceu), dons = $$('.ceu-dons i', ceu), pular = $('.ceu-pular', ceu), tela = $('canvas', ceu);
@@ -1962,8 +1983,8 @@ async function imagemDoCartao(s) {
   x.fillStyle = '#F7F1E6'; let y = 720;
   linhas.forEach(l => { x.fillText(l, L / 2, y); y += px * 1.05; });
   y += 6; x.font = '400 36px ' + sans; x.fillStyle = 'rgba(247,241,230,.9)';
-  quebrar(x, s.paroquia, L - 240).slice(0, 3).forEach(l => { x.fillText(l, L / 2, y); y += 48; });
-  x.fillText(s.arquidiocese, L / 2, y); y += 40;
+  if (podePessoal(s)) quebrar(x, s.paroquia, L - 240).slice(0, 3).forEach(l => { x.fillText(l, L / 2, y); y += 48; });
+  if (podePessoal(s)) x.fillText(s.arquidiocese, L / 2, y); y += 40;
   // sete luzes
   for (let i = 0; i < 7; i++) { x.beginPath(); x.arc(L / 2 + (i - 3) * 30, y + 14, i === 3 ? 9 : 5, 0, Math.PI * 2); x.fillStyle = i === 3 ? '#F7F1E6' : '#B98D45'; x.fill(); }
   y += 78; x.font = 'italic 400 44px ' + serif; x.fillStyle = '#F7F1E6';
@@ -1972,7 +1993,7 @@ async function imagemDoCartao(s) {
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 $('#bt-guardar').addEventListener('click', async () => {
-  const s = lerRogo(); if (!s) return;
+  const s = await meuSeminarista(); if (!s) return;
   const b = $('#bt-guardar'); b.disabled = true;
   try {
     const blob = await imagemDoCartao(s);
@@ -2531,7 +2552,7 @@ async function desenharChamado() {
     return;
   }
   let l = []; try { l = (await Api.seminaristas()).map(comDemo).filter(s => String(s.ativo || 'sim').toLowerCase() !== 'não' && (s.situacao || SITUACOES[0]) === SITUACOES[0]); } catch (e) {}
-  const fs = l.filter(podeFoto).map(s => s.foto.replace('img/sem/', 'img/sem/rosto/')), m = Math.ceil(fs.length / 2);
+  const fs = l.filter(podeFoto).map(s => s.rosto || s.foto.replace('img/sem/', 'img/sem/rosto/')), m = Math.ceil(fs.length / 2);
   const fila = a => { while (a.length < 8) a = a.concat(a); return '<div class="fila">' + a.concat(a).map(f => '<img src="' + esc(f) + '" alt="" width="80" height="96">').join('') + '</div>'; };
   cx.innerHTML = (fs.length >= 6 ? '<div class="mural" role="img" aria-label="Rostos dos seminaristas que esperam a sua oração">' + fila(fs.slice(0, m)) + fila(fs.slice(m)) + '</div>' : '') +
     (virada() ? '<h2>Sorteie um <i>seminarista</i> para rezar por ele</h2>' + htmlVirada() : '<h2>Reze por um <i>seminarista</i></h2>') + '<p>' + (l.length ? 'São ' + num(l.length) + ' a caminho do altar. ' : '') + 'Sorteie um deles e acompanhe a caminhada até a ordenação.</p>' +
