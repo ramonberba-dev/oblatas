@@ -88,6 +88,8 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stro
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--barra);text-decoration:none;
   color:rgba(44,30,27,.66);font:500 12px/1.1 var(--sans);position:relative}
 .nav a svg{width:24px;height:24px}
+body:not(.so-sem) #nav-rogo{display:none!important}
+#nav-rogo{text-align:center}
 .nav a[aria-current="page"]{color:var(--bordo);font-weight:700}
 .nav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:26%;right:26%;height:3px;background:var(--bordo);border-radius:0 0 3px 3px}
 
@@ -620,8 +622,16 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .baixar-ajuda h3{margin:0 0 10px;color:var(--bordo)}
 .baixar-ajuda ol{margin:0 0 16px;padding-left:20px}
 .baixar-ajuda li{margin:6px 0}
+
+.lembrar{position:fixed;inset:0;z-index:60;background:rgba(40,8,10,.72);display:grid;place-items:center;padding:18px}
+.lembrar .cx3{background:var(--marfim);border-radius:26px;max-width:440px;width:100%;padding:30px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lembrar .sino{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--bordo);display:grid;place-items:center;font-size:42px}
+.lembrar h2{font:500 28px/1.15 var(--serif);color:var(--bordo);margin:0 0 10px}
+.lembrar p{font:17px/1.5 var(--sans);color:var(--cafe);margin:0 0 20px}
+.lembrar .bt{width:100%;min-height:58px;font-size:18px}
+.lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123020571';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123021033';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -659,6 +669,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 
 <nav class="nav" aria-label="Áreas do aplicativo">
   <a href="#inicio" data-t="inicio"><svg class="i"><use href="#i-casa"/></svg>Início</a>
+  <a href="#rogo" data-t="rogo" id="nav-rogo"><svg class="i"><use href="#i-cruz"/></svg>Meu seminarista</a>
   <a href="#rezar" data-t="rezar"><svg class="i"><use href="#i-cruz"/></svg>Rezar</a>
   <a href="#avisos" data-t="avisos"><svg class="i"><use href="#i-sino"/></svg>Avisos</a>
   <a href="#atelie" data-t="atelie" id="nav-atelie" style="display:none"><svg class="i"><use href="#i-chama"/></svg>Ateliê</a>
@@ -839,9 +850,6 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
         <div class="rogo2">
           <div>
             <div class="cartao" id="cartao"></div>
-            <div class="bts">
-              <button class="bt cl" id="bt-guardar"><svg class="i"><use href="#i-baixa"/></svg>Guardar a imagem</button>
-            </div>
           </div>
           <div>
             <div id="convite"></div>
@@ -854,6 +862,9 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
               <div id="rz-mes"></div>
               <button class="bt" id="bt-rezei"><svg class="i"><use href="#i-cruz"/></svg><span>Rezei por ele hoje</span></button>
               <p class="peq" id="rz-desfazer-l" hidden><button class="lkb" id="bt-rezei-desfazer">Marquei sem querer: desfazer</button></p>
+            </div>
+            <div class="bts" style="margin:0 0 18px">
+              <button class="bt cl" id="bt-guardar"><svg class="i"><use href="#i-baixa"/></svg>Guardar a imagem</button>
             </div>
             <div class="bloco graf" id="caminhada"></div>
             <div class="bloco" id="noticias"></div>
@@ -1408,7 +1419,7 @@ function mostrar() {
   if (TELAS.indexOf(t) < 0) t = 'inicio';
   if (CONFIG.so_seminarista && ['inicio', 'rogo', 'ajudar'].concat(ATELIE_ON ? ['atelie'] : []).indexOf(t) < 0) t = 'inicio';
   TELAS.forEach(n => { $('#t-' + n).hidden = n !== t; });
-  const barra = NA_BARRA[t] || t;
+  const barra = (CONFIG.so_seminarista && t === 'rogo') ? 'rogo' : (NA_BARRA[t] || t);
   $$('.nav a').forEach(a => { if (a.dataset.t === barra) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = t === 'inicio' ? TITULOS.inicio : TITULOS[t] + ' · Irmãs Oblatas do Cenáculo';
   window.scrollTo(0, 0);
@@ -1516,7 +1527,7 @@ function conviteDe(s) {
 /* ============================================================
    SELO DO SEMINARISTA (cantinho do cabeçalho, em todas as telas)
    ============================================================ */
-let alvoRogo = null;
+let alvoRogo = /[?&]rezar=1/.test(location.search) ? 'rezei' : null;
 async function desenharSelo() {
   const selo = $('#selo'), g = lerRogo();
   if (!g || !lerPerfil()) {
@@ -1742,6 +1753,7 @@ async function receber(outro) {
       catch (e) { const c = $('#ceu'); if (c) c.remove(); document.documentElement.style.overflow = ''; }
       if ($('#rogo-depois').hidden) await desenharRogo(completo);
     }
+    setTimeout(() => { try { Lembrete.abrir((completo && completo.nome) || s.nome); } catch (e) {} }, SEM_MOVIMENTO ? 600 : 1800);
   } catch (e) {
     $('#rogo-espera').hidden = true; abrirRogo();
     avisar('Não foi possível agora. Tente de novo.');
@@ -2690,6 +2702,62 @@ mostrar();
   document.getElementById('baixar-fx').onclick = function () { b.hidden = true; try { localStorage.setItem(K, Date.now()); } catch (e) {} };
   document.getElementById('baixar-entendi').onclick = function () { aj.hidden = true; };
   aj.addEventListener('click', function (e) { if (e.target === aj) aj.hidden = true; });
+})();
+</script>
+
+<div class="lembrar" id="lembrar" hidden>
+  <div class="cx3" role="dialog" aria-modal="true" aria-labelledby="lembrar-tit">
+    <div class="sino" aria-hidden="true">🔔</div>
+    <h2 id="lembrar-tit">Não esqueça de rezar por <span id="lembrar-nome">ele</span></h2>
+    <p id="lembrar-tx">Ative os lembretes e o seu celular avisa todos os dias, às 8h, para você rezar pelo seu seminarista.</p>
+    <button class="bt" id="lembrar-sim" type="button">Ativar os lembretes</button>
+    <button class="nao" id="lembrar-nao" type="button">Agora não</button>
+  </div>
+</div>
+<script>
+// 30/12: lembrete diário no celular para rezar pelo seminarista recebido
+const VAPID_PUBLICA = 'BBBXLvWLtq4VjretRP8PpaN7vpY3lynI47if-R9eER-2F7fvsiqH3ZlXOAAptS89DBJdp6mWxJsB7sOjt38fqow';
+const Lembrete = (function () {
+  const box = () => document.getElementById('lembrar');
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  const instalado = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function b64(u) { const p = '='.repeat((4 - u.length % 4) % 4), r = atob((u + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); }
+  function aparelho() { let ap = localStorage.getItem('oblatas.aparelho'); if (!ap) { const b = new Uint8Array(12); crypto.getRandomValues(b); ap = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('oblatas.aparelho', ap); } return ap; }
+  async function ativar(nome) {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { avisar('Os avisos ficaram desligados. Dá para ligar depois nas configurações do celular.'); return false; }
+    const reg = await navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready);
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLICA)});
+    const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({acao: 'inscreverAviso', aparelho: aparelho(), sub: sub.toJSON()})}).then(x => x.json()).catch(() => ({}));
+    if (!r.ok) { avisar('Não deu para ativar agora. Tente de novo mais tarde.'); return false; }
+    localStorage.setItem('oblatas.lembrete', 'sim');
+    reg.showNotification('Lembretes ativados 🙏', {body: 'Todos os dias, às 8h, avisaremos você para rezar por ' + (nome || 'o seu seminarista') + '.', icon: 'img/app_192.png', tag: 'oracao'});
+    return true;
+  }
+  function abrir(nome) {
+    if (pinTeste && pinTeste()) return;
+    if (localStorage.getItem('oblatas.lembrete') === 'sim' && suporta && Notification.permission === 'granted') return;
+    if (suporta && Notification.permission === 'denied') return;
+    const precisaInstalar = ios && !instalado;
+    if (!suporta && !precisaInstalar) return;
+    document.getElementById('lembrar-nome').textContent = nome || 'ele';
+    document.getElementById('lembrar-tx').innerHTML = precisaInstalar
+      ? 'No iPhone, os lembretes funcionam com o app instalado. Toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>. Abra o app pelo ícone e ative os lembretes.'
+      : 'Ative os lembretes e o seu celular avisa todos os dias, às 8h, para você rezar pelo seu seminarista.';
+    document.getElementById('lembrar-sim').textContent = precisaInstalar ? 'Entendi' : 'Ativar os lembretes';
+    document.getElementById('lembrar-sim').onclick = async () => {
+      if (precisaInstalar) { box().hidden = true; return; }
+      const bt = document.getElementById('lembrar-sim'); bt.disabled = true; bt.textContent = 'Ativando…';
+      try { if (await ativar(nome)) avisar('Lembretes ativados!'); } catch (e) { avisar('Não deu para ativar agora. Tente de novo mais tarde.'); }
+      bt.disabled = false; box().hidden = true;
+    };
+    box().hidden = false;
+  }
+  document.getElementById('lembrar-nao').onclick = () => { box().hidden = true; };
+  return {abrir: abrir};
 })();
 </script>
 </body>
