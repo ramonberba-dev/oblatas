@@ -632,7 +632,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .lembrar .bt{width:100%;min-height:58px;font-size:18px}
 .lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123110043';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123110515';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -1426,6 +1426,7 @@ function mostrar() {
   if (t === 'tercos') abrirTercos();
   if (t === 'avisos') abrirAvisos();
   if (!jaAbriu[t]) { jaAbriu[t] = true; if (t === 'ajudar') abrirAjudar(); if (t === 'oracoes') abrirOracoes(); if (t === 'irmas') abrirIrmas(); }
+  nomesDoTermo();
   desenharSelo();
 }
 window.addEventListener('hashchange', mostrar);
@@ -1489,6 +1490,19 @@ function podePessoal(s) { return sim(s.autorizado) || CONFIG.mostrar_fotos_e_dad
 
 // mudanças feitas na Área das irmãs durante a demonstração (ficam só neste aparelho)
 function demoIrmas() { const d = (DEMO && lerJ(K.demo, null)) || {}; return {sem: d.sem || {}, atualizacoes: d.atualizacoes || []}; }
+// 31/12: nome completo entra sozinho quando o seminarista confirma o termo. O servidor só devolve nomes que batem com a lista dos 40.
+async function nomesDoTermo() {
+  if (nomesDoTermo.foi) return; nomesDoTermo.foi = true;
+  try {
+    const l = await Api._arquivo('seminaristas'), por = n => { let novo = false; l.forEach(s => { if (!s.nome_completo && typeof n[s.id] === 'string') { s.nome_completo = n[s.id]; novo = true; } }); return novo; };
+    por(lerJ('oblatas.nomes', {}) || {});
+    const cfg = await fetch('autorizacao/config.json', {cache: 'no-store'}).then(r => r.json());
+    const r = await fetch(cfg.api_url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: '{"acao":"nomesConfirmados"}'}).then(x => x.json());
+    if (!r || !r.ok || !r.nomes) return;
+    gravarJ('oblatas.nomes', r.nomes);
+    if (por(r.nomes)) { const s = lerRogo() && await meuSeminarista(), n = $('#cartao .nome'); if (s && n) n.textContent = nomeCheio(s); }
+  } catch (e) { /* sem servidor: ficam os nomes que já estão no arquivo */ }
+}
 function comDemo(s) { const d = demoIrmas().sem[s.id]; return d ? Object.assign({}, s, d, {_demo: true}) : s; }
 
 // o seminarista deste aparelho, com o cadastro em dia
