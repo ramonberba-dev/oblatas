@@ -631,7 +631,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .lembrar .bt{width:100%;min-height:58px;font-size:18px}
 .lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123021455';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123022034';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -672,7 +672,6 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
   <a href="#rogo" data-t="rogo" id="nav-rogo"><svg class="i"><use href="#i-cruz"/></svg>Meu seminarista</a>
   <a href="#rezar" data-t="rezar"><svg class="i"><use href="#i-cruz"/></svg>Rezar</a>
   <a href="#avisos" data-t="avisos"><svg class="i"><use href="#i-sino"/></svg>Avisos</a>
-  <a href="#atelie" data-t="atelie" id="nav-atelie" style="display:none"><svg class="i"><use href="#i-chama"/></svg>Ateliê</a>
   <a href="#ajudar" data-t="ajudar"><svg class="i"><use href="#i-maos"/></svg>Ajudar</a>
 </nav>
 
@@ -710,6 +709,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
       <p class="lead">A maternidade espiritual, expressão do nosso carisma, nasce da participação no amor sacerdotal de Cristo e concretiza-se na oferta da vida e na oração pela santificação dos ministros ordenados e por todos aqueles que se sentem chamados ao sacerdócio, para que possam discernir, acolher e corresponder fielmente à vocação recebida.</p>
       <p>Desejamos propagar essa maternidade espiritual, despertando nos fiéis a consciência de sua participação e responsabilidade na oração pelas vocações sacerdotais.</p>
       <p>Por isso, convidamos você a sortear o nome de um seminarista e assumir, durante um ano, o compromisso de rezar por ele, acompanhando espiritualmente seu caminho formativo, para que responda com liberdade, generosidade e fidelidade ao chamado de Deus.</p>
+      <p><b>Os seminaristas desta iniciativa são da Arquidiocese de Niterói.</b></p>
       <div class="bts estreita"><a class="bt" href="#rogo"><svg class="i"><use href="#i-cruz"/></svg>Sortear meu seminarista</a></div>
       <div class="olho" style="margin-top:38px">Unidos pela mesma missão</div>
       <p>Esta iniciativa conta com a colaboração da USE VOX, marca que faz de seus produtos instrumentos de anúncio do Evangelho.</p>
@@ -726,7 +726,6 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
         <h2>Irmãs Oblatas <i>do Cenáculo</i></h2>
         <div class="luzes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <p class="lead">Somos as Irmãs Oblatas do Cenáculo, Instituto de Vida Consagrada fundado por Madre Viviane do Sagrado Coração de Jesus Sacerdote, em 1º de fevereiro de 2007.</p>
-        <p>Chamadas a participar do amor obediente e sacerdotal de Jesus Cristo, Sumo e Eterno Sacerdote, sob a ação do Espírito Santo, fazemos de nossa vida uma oblação ao Pai pela santificação dos sacerdotes.</p>
         <p>No coração da Igreja, vivemos a maternidade espiritual, enraizadas na Eucaristia, na espiritualidade do Cenáculo, na escravidão ao Espírito Santo e na obediência filial e reparadora. Com Maria, desejamos que o Espírito Santo seja cada vez mais conhecido, amado e invocado, suplicando a graça de um novo Pentecostes sacerdotal.</p>
         <p class="suave">Temos como padroeira Santa Elena Guerra, Apóstola do Espírito Santo. Nossa Casa-Mãe está situada em Rio Bonito (RJ), contamos com uma casa de missão no Rio de Janeiro e uma futura fundação em Paciência.</p>
       </div>
@@ -800,7 +799,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
       <a class="volta" href="#rezar" id="volta-rogo"><svg class="i"><use href="#i-seta"/></svg>Rezar</a>
       <div class="olho">Veni Sancte Spiritus!</div>
       <h1>Por eles <i>eu rogo</i></h1>
-      <p class="lead">Receba um seminarista e acompanhe a caminhada dele até a ordenação.</p>
+      <p class="lead">Receba um seminarista da Arquidiocese de Niterói e acompanhe a caminhada dele até a ordenação.</p>
     </div>
   </div>
 
@@ -1391,7 +1390,7 @@ async function carregarAtelie() {
       a.href = 'https://wa.me/' + (zap[it.frente] || CONFIG.whatsapp) + '?text=' + encodeURIComponent('Veni Sancte Spiritus! Gostaria de encomendar: ' + it.nome);
       cp.appendChild(a); c.appendChild(cp); box.appendChild(c);
     });
-    box.hidden = false; ATELIE_ON = true; const na = document.getElementById('nav-atelie'); if (na) na.style.display = ''; if (location.hash === '#atelie') mostrar();
+    box.hidden = false; ATELIE_ON = true; if (location.hash === '#atelie') mostrar();
     const f = document.querySelector('#t-ajudar .formas');
     if (f && !document.getElementById('forma-atelie')) {
       const d = document.createElement('div'); d.className = 'forma'; d.id = 'forma-atelie';
@@ -1405,7 +1404,7 @@ const TELAS = ['inicio', 'rezar', 'rogo', 'evangelho', 'oracoes', 'tercos', 'avi
 const TITULOS = {inicio: 'Irmãs Oblatas do Cenáculo', rezar: 'Rezar', rogo: 'Por eles eu rogo', evangelho: 'Evangelho do dia', oracoes: 'Orações', tercos: 'Santo Terço',
   avisos: 'Avisos das irmãs', ajudar: 'Como ajudar', atelie: 'Ateliê', irmas: 'Área das irmãs'};
 // na barra de baixo são cinco áreas; as outras telas acendem a área a que pertencem
-const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar'};
+const NA_BARRA = {rogo: 'rezar', evangelho: 'rezar', oracoes: 'rezar', tercos: 'rezar', atelie: 'ajudar'};
 const jaAbriu = {};
 let ATELIE_ON = false;
 function mostrar() {
