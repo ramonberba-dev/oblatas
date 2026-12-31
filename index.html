@@ -631,7 +631,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .lembrar .bt{width:100%;min-height:58px;font-size:18px}
 .lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123022034';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123022106';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -745,7 +745,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
           <div class="mini"><img src="img/altar.jpg" alt="" loading="lazy"></div>
           <div><h3>Ajudar a casa</h3><p>Ajude com Pix, alimentos ou materiais.</p><span class="vai">Como ajudar <svg class="i"><use href="#i-seta"/></svg></span></div>
         </a>
-        <a class="caminho" href="#atelie">
+        <a class="caminho" href="#atelie" id="caminho-atelie" hidden style="display:none">
           <div class="mini"><img src="img/santinhos.jpg" alt="" loading="lazy" style="object-position:55% 48%"></div>
           <div><h3>Conhecer o ateliê</h3><p>Círios, alfaias e trabalhos feitos à mão pelas irmãs.</p><span class="vai">Ver o ateliê <svg class="i"><use href="#i-seta"/></svg></span></div>
         </a>
@@ -1374,8 +1374,10 @@ const temExemplo = lista => DEMO || (lista || []).some(x => sim(x.exemplo));
    NAVEGAÇÃO
    ============================================================ */
 // 30/12: Ateliê vindo da planilha. Só aparece (no Ajudar e na tela Ateliê) quando a irmã marca algum produto para o site.
+// 30/12 (noite): as irmãs pediram para tirar o Ateliê do site. Para voltar, trocar ATELIE_OCULTO para false.
+const ATELIE_OCULTO = true;
 async function carregarAtelie() {
-  if (!CONFIG.servidor) return;
+  if (ATELIE_OCULTO || !CONFIG.servidor) return;
   try {
     const r = await fetch(CONFIG.servidor, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({acao: 'atelie'})}).then(x => x.json());
     const itens = (r && r.ok && r.itens) || []; if (!itens.length) return;
