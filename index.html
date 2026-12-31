@@ -580,7 +580,8 @@ details.or .co{padding:0 18px 18px}
 .ceu-clarao{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(255,250,235,.95),rgba(255,236,190,.35) 40%,rgba(255,236,190,0) 72%);opacity:0;pointer-events:none}
 .ceu.f4 .ceu-clarao{animation:ceu-clarao .9s ease-out forwards}
 .ceu-nome{position:relative;margin-top:16px;font:400 38px/1.05 var(--serif);text-align:center;padding:0 20px;min-height:40px}
-.ceu-nome span{opacity:0;transition:opacity .35s ease;transition-delay:calc(var(--k) * 45ms)}
+.ceu-nome i{font-style:normal;white-space:nowrap}
+.ceu-nome span{opacity:0;transition:opacity .35s ease;transition-delay:calc(var(--k) * var(--passo, 45ms))}
 .ceu.f5 .ceu-nome span{opacity:1}
 .ceu-det{position:relative;margin-top:8px;font-size:16px;line-height:1.4;text-align:center;color:rgba(247,241,230,.9);padding:0 24px;opacity:0;transform:translateY(6px);
   transition:opacity .6s ease,transform .6s ease}
@@ -631,7 +632,7 @@ body.so-sem{padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom))}
 .lembrar .bt{width:100%;min-height:58px;font-size:18px}
 .lembrar .nao{background:none;border:0;color:var(--cafe2);font:500 15px var(--sans);margin-top:12px;padding:10px;width:100%}
 </style>
-<script>/* versao-auto */(function(){var V='2026123022106';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123110043';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 
@@ -1491,6 +1492,7 @@ function demoIrmas() { const d = (DEMO && lerJ(K.demo, null)) || {}; return {sem
 function comDemo(s) { const d = demoIrmas().sem[s.id]; return d ? Object.assign({}, s, d, {_demo: true}) : s; }
 
 // o seminarista deste aparelho, com o cadastro em dia
+const nomeCheio = s => s.nome_completo || s.nome;   // 31/12: nome completo só de quem confirmou o termo de autorização
 async function meuSeminarista() {
   const g = lerRogo(); if (!g) return null;
   let s = g;
@@ -1653,7 +1655,7 @@ async function desenharRogo(s) {
   $('#cartao').innerHTML =
     '<div class="ano">Meu seminarista</div>' +
     (comFoto ? '<div class="foto"><img src="' + esc(s.foto) + '" alt="Foto de ' + esc(s.nome) + '"></div>' + (sim(s.autorizado) || CONFIG.mostrar_fotos_e_dados ? '' : '<div class="avisofoto">Demonstração: no ar, a foto só entra com a autorização dele</div>') : '<div class="silhueta">' + SILHUETA + '</div>') +
-    '<div class="nome">' + esc(s.nome) + '</div>' +
+    '<div class="nome">' + esc(nomeCheio(s)) + '</div>' +
     '<div class="sit' + (ord ? ' ord' : enc ? ' enc' : '') + '">' + (enc ? '' : ico('ok')) + esc(sit) + '</div>' +
     (s.situacao_confirmada ? '<div class="sitc">confirmado pelas irmãs em ' + esc(mesAno(s.situacao_confirmada)) + '</div>' : '') +
     '<div class="det">' + (s.paroquia ? '<small>Paróquia ou comunidade</small>' + esc(s.paroquia) : '') + (s.cidade ? '<small>Bairro / cidade</small>' + esc(s.cidade) : '') + (s.etapa ? '<small>Etapa da formação</small>' + esc(s.etapa) : '') + '<small>Arquidiocese</small>' + esc(String(s.arquidiocese).replace(/^Arquidiocese de /, '')) + '</div>' +
@@ -1689,7 +1691,7 @@ async function desenharRogo(s) {
   const et = etapaDe(s), mostraEt = podePessoal(s);
   $('#caminhada').hidden = enc;
   $('#caminhada').innerHTML = '<div class="olho" style="margin-bottom:6px">A caminhada dele</div><h3>Até a ordenação</h3>' +
-    '<p style="margin:0">Você está acompanhando <b>' + esc(s.nome) + '</b> até a ordenação.</p>' +
+    '<p style="margin:0">Você está acompanhando <b>' + esc(nomeCheio(s)) + '</b> até a ordenação.</p>' +
     '<ol class="etapas">' + ETAPAS.map((e, i) => '<li class="' + (mostraEt && et >= 0 ? (i < et ? 'f' : i === et ? 'a' : '') : '') + '">' + esc(e) +
       (mostraEt && i === et ? '<small>' + (i === ETAPAS.length - 1 ? 'Deus seja louvado' : 'Ele está aqui' + (s.etapa && s.etapa !== e ? ' · ' + esc(s.etapa) : '')) + '</small>' : i === ETAPAS.length - 1 ? '<small>A meta: a ordenação sacerdotal</small>' : '') + '</li>').join('') + '</ol>' +
     (et < 0 || !mostraEt ? '<p class="peq" style="margin:14px 0 0">As irmãs ainda não informaram em que etapa ele está.</p>' : '') +
@@ -1856,7 +1858,7 @@ async function sorteioDoCeu(s, noMeio) {
     '<div class="ceu-alto" aria-hidden="true"><div class="ceu-raios"></div><div class="ceu-brilho"></div><div class="ceu-pomba">' + POMBA + '</div></div>' +
     '<div class="ceu-dons" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map(k => '<i style="--y:' + ((k - 3) * (k - 3) * 2.4).toFixed(1) + 'px"></i>').join('') + '</div>' +
     '<div class="ceu-arco"><div class="ceu-janela"><div class="ceu-fita">' + fila.map(quadro).join('') + '</div><div class="ceu-veu"></div><div class="ceu-clarao"></div></div><div class="ceu-moldura"></div></div>' +
-    '<div class="ceu-nome" aria-live="polite">' + s.nome.split('').map((c, k) => '<span style="--k:' + k + '">' + (c === ' ' ? '&nbsp;' : esc(c)) + '</span>').join('') + '</div>' +
+    '<div class="ceu-nome" aria-live="polite" style="--passo:' + Math.min(45, Math.round(700 / nomeCheio(s).length)) + 'ms">' + (k => nomeCheio(s).split(' ').map(p => '<i>' + p.split('').map(c => '<span style="--k:' + (k++) + '">' + esc(c) + '</span>').join('') + '</i>').join(' '))(0) + '</div>' +
     '<div class="ceu-det">' + esc(s.paroquia) + '<br>' + esc(s.arquidiocese) + '</div>';
   document.body.appendChild(ceu);
   const rolagem = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
@@ -1867,7 +1869,7 @@ async function sorteioDoCeu(s, noMeio) {
   const L = tela.width = ceu.clientWidth, A = tela.height = ceu.clientHeight, ctx = tela.getContext('2d');
   const luz = Array.from({length: 44}, () => ({x: Math.random() * L, y: Math.random() * A, r: .6 + Math.random() * 1.6, v: .25 + Math.random() * .7, f: Math.random() * 6.28, a: .15 + Math.random() * .5}));
 
-  const T = {veni: 150, pomba: 700, arco: 1300, dons: 1400, giro: 1700, para: 5000, nome: 5150, det: 5750, sai: 6500, fim: 7000};
+  const T = {veni: 150, pomba: 700, arco: 1300, dons: 1400, giro: 1700, para: 5000, nome: 5150, det: 5750, sai: 7500, fim: 8000};
   let pulou = false, meio = false, saindo = false, t0 = 0;
   const fazMeio = () => { if (!meio) { meio = true; try { noMeio(); } catch (e) {} } };
   pular.addEventListener('click', () => { pulou = true; });
@@ -1941,8 +1943,8 @@ async function imagemDoCartao(s) {
   esp('Meu seminarista', 596, 26, '#B98D45', '6px');
   esp('Rezando por ele desde ' + desdeDe(s), 634, 19, 'rgba(247,241,230,.82)', '4px');
   let px = 104; x.font = '400 ' + px + 'px ' + serif;
-  let linhas = quebrar(x, s.nome, L - 200);
-  while (linhas.length > 2 && px > 60) { px -= 8; x.font = '400 ' + px + 'px ' + serif; linhas = quebrar(x, s.nome, L - 200); }
+  let linhas = quebrar(x, nomeCheio(s), L - 200);
+  while (linhas.length > 2 && px > 60) { px -= 8; x.font = '400 ' + px + 'px ' + serif; linhas = quebrar(x, nomeCheio(s), L - 200); }
   x.fillStyle = '#F7F1E6'; let y = 720;
   linhas.forEach(l => { x.fillText(l, L / 2, y); y += px * 1.05; });
   y += 6; x.font = '400 36px ' + sans; x.fillStyle = 'rgba(247,241,230,.9)';

@@ -54,7 +54,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "William Gabriel Lima Melo"
  },
  {
   "id": "NIT-04",
@@ -149,7 +150,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Geonatan Ferreira Martins de Lima"
  },
  {
   "id": "NIT-09",
@@ -168,7 +170,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Leonardo Nascimento Lima"
  },
  {
   "id": "NIT-10",
@@ -191,7 +194,7 @@
  },
  {
   "id": "NIT-11",
-  "nome": "Vitor Hugo",
+  "nome": "Victor Hugo",
   "paroquia": "Nossa Senhora do Amparo",
   "arquidiocese": "Arquidiocese de Niterói",
   "etapa": "Discipulado 1",
@@ -206,7 +209,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Victor Hugo Prudente da Silva"
  },
  {
   "id": "NIT-12",
@@ -225,7 +229,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "João Pedro de Souza dos Santos"
  },
  {
   "id": "NIT-13",
@@ -377,7 +382,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Rodrigo de Jesus Santana"
  },
  {
   "id": "NIT-21",
@@ -472,7 +478,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Abraão dos Santos Rocha"
  },
  {
   "id": "NIT-26",
@@ -491,11 +498,12 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Rômulo Monteiro Renovato"
  },
  {
   "id": "NIT-27",
-  "nome": "João Vitor Quintanilha",
+  "nome": "João Victor Quintanilha",
   "paroquia": "São Pedro e São Paulo",
   "arquidiocese": "Arquidiocese de Niterói",
   "etapa": "Configuração 1",
@@ -510,7 +518,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "João Victor de Andrade Quintanilha"
  },
  {
   "id": "NIT-28",
@@ -624,7 +633,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Rafael Peterson Pereira Antunes"
  },
  {
   "id": "NIT-34",
@@ -643,7 +653,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Gustavo Lemos de Abreu"
  },
  {
   "id": "NIT-35",
@@ -662,7 +673,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Gabriel Trindade do Nascimento"
  },
  {
   "id": "NIT-36",
@@ -700,7 +712,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Antonio Jorge Cerqueira Garcia Martinez"
  },
  {
   "id": "NIT-38",
@@ -719,7 +732,8 @@
   "ordenacao_data": "",
   "ordenacao_hora": "",
   "ordenacao_local": "",
-  "ordenacao_observacao": ""
+  "ordenacao_observacao": "",
+  "nome_completo": "Lucas Moreira Costa"
  },
  {
   "id": "NIT-39",

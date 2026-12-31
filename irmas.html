@@ -76,7 +76,7 @@ tr.zero td{background:#fff7e8}
 .dica{font-size:14px;color:var(--cafe2);margin-top:6px}
 .carregando{color:var(--cafe2);padding:20px 0}
 </style>
-<script>/* versao-auto */(function(){var V='2026123022106';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
+<script>/* versao-auto */(function(){var V='2026123110043';function ver(){fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==V){var k='oblatas.recarregou';if(sessionStorage.getItem(k)===t)return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+(/rezar=1/.test(location.search)?'&rezar=1':'')+location.hash);}}).catch(function(){});}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver();});})();</script>
 </head>
 <body>
 <header class="topo">
@@ -227,7 +227,11 @@ document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click
 }));
 
 /* ---------- orações ---------- */
-function mostrarOracao(r) {
+let NOMES = null;
+async function mostrarOracao(r) {
+  // nome completo de quem confirmou o termo (dados/seminaristas.json)
+  if (!NOMES) { try { NOMES = {}; (await fetch('dados/seminaristas.json', {cache: 'no-store'}).then(x => x.json())).forEach(s => { NOMES[s.id] = s.nome_completo || s.nome; }); } catch (e) { NOMES = {}; } }
+  r.lista.forEach(s => { s.nome = NOMES[s.id] || s.nome; });
   $('n-pessoas').textContent = r.pessoas; $('n-com').textContent = r.com_alguem + ' de ' + r.seminaristas; $('n-sem').textContent = r.seminaristas - r.com_alguem; $('n-pix').textContent = r.pix_pessoas || 0;
   const l = r.lista.slice().sort((a, b) => a.qtd - b.qtd || String(a.nome).localeCompare(b.nome, 'pt'));
   const t = el('table'), th = el('tr'); ['Seminarista', 'Quem está rezando', 'Pessoas'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
